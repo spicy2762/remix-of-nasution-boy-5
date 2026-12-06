@@ -1,5 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Import every additional publicly accessible Reel from @nasutionboy, deduplicate existing entries, compress covers to WebP, and verify filters/layout (14 total; Instagram exposes the latest 12 while logged out)
+
 - [x] Add polished, lightweight homepage motion: staged hero entrance, staggered scroll reveals, card interactions, and reduced-motion support
 
 - [x] Refine the recommendation section with professional copy and no AI/example wording
@@ -10,7 +12,7 @@
 
 - [x] Keep Reel covers uncropped and make the "Yang saya review" images and typography more compact across screens
 
-- [x] Import six identifiable additional reviews directly from @nasutionboy's publicly accessible Reels, compress covers, and verify category/region filters (13 total); exclude the ambiguous indoor/outdoor outtake
+- [x] Import six identifiable additional reviews directly from @nasutionboy's publicly accessible Reels, compress covers, and verify category/region filters (13 total at that step)
 
 - [x] Re-upload all 14 active media assets (illustrations, logo, Reel cover, 5 storyline pages, PDF, favicon) to this project's CDN
 - [x] Migrate design system tokens, fonts, and homepage (`/`)

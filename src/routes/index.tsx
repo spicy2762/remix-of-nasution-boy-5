@@ -21,6 +21,7 @@ import reelTreatmentCover from "@/assets/reel-treatment-ggs-garut.webp.asset.jso
 import reelJaztifyCover from "@/assets/reel-jaztify-tournament-garut.webp.asset.json";
 import reelChinPavilionCover from "@/assets/reel-chin-pavilion-garut.webp.asset.json";
 import reelDapoerNyundaCover from "@/assets/reel-dapoer-nyunda-garut.webp.asset.json";
+import reelObrolanCover from "@/assets/reel-obrolan-indoor-outdoor.webp.asset.json";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { ReelSuggestForm } from "@/components/reel-suggest-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
@@ -53,6 +54,14 @@ const REVIEW_REELS = [
     description: "Waktu untuk rileks dan recharge dengan treatment di GGS Beauty & Hair Garut.",
     url: "https://www.instagram.com/reel/Df_aNufvRcc/",
     cover: reelTreatmentCover.url,
+  },
+  {
+    title: "Obrolan Indoor & Outdoor",
+    category: "Lifestyle",
+    wilayah: "Jawa Barat",
+    description: "Obrolan santai soal indoor dan outdoor yang nggak beres-beres.",
+    url: "https://www.instagram.com/reel/DfKS_aDPFq7/",
+    cover: reelObrolanCover.url,
   },
   {
     title: "Jaztify Mobile Legends Tournament",
