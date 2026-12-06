@@ -16,7 +16,7 @@ export function PhotoGallery() {
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary"><Images className="h-4 w-4" aria-hidden="true" /> Galeri foto</p>
             <h2 id="gallery-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">Momen yang layak <span className="italic text-primary">disimpan.</span></h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">Tempat, suasana, dan cerita dalam gambar. Geser untuk menjelajah, ketuk untuk melihat lebih dekat.</p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Potret saya di berbagai tempat dan momen. Geser untuk menjelajah, ketuk untuk melihat lebih dekat.</p>
           </div>
           <a href="https://www.instagram.com/nasutionboy/" target="_blank" rel="noreferrer" aria-label="Buka Instagram Nasution Boy" className="shrink-0 rounded-full border border-border p-3 text-primary transition-colors hover:bg-secondary"><ArrowUpRight className="h-5 w-5" aria-hidden="true" /></a>
         </div>

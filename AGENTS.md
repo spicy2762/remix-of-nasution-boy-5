@@ -32,4 +32,4 @@ use the editor.
 - Homepage heading entrance animations use one scoped IntersectionObserver with reduced-motion support; content remains visible without JavaScript for accessibility and SSR.
 - Homepage Reel metadata lives in `src/data/review-reels.ts`; keep review URLs deduplicated and covers committed as local WebP files so self-hosted deployments do not depend on Lovable's CDN.
 - Vercel builds select Nitro's `vercel` preset through Vercel's `VERCEL` environment variable; keep the default Lovable build target unchanged outside Vercel.
-- Photo gallery metadata lives in `src/data/gallery-photos.ts`; keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
+- Photo gallery metadata lives in `src/data/gallery-photos.ts` and holds only photos that feature the creator himself (no place or food shots); keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
