@@ -37,3 +37,4 @@ use the editor.
 - Homepage hero is a local, muted, looping MP4 (`src/assets/local/hero-mie-tumpah.mp4`) with a WebP poster; it pauses under reduced motion and stays bundled for portable hosting.
 - Homepage review list renders reels in batches (`REEL_BATCH`) that grow as the slider is swiped, and the hero video pauses off-screen; rendering all reels at once made the page ~10x heavier.
 - "Yang saya review" categories are one auto-sliding row (`src/components/review-category-marquee.tsx`) with transparent-background illustrations, no pause button (owner asked to remove it), so it is a script-driven native scroller: any touch, drag, wheel, hover or focus parks it and it resumes after a short quiet delay; no autoplay under reduced motion.
+- Years of experience shown on the site are computed from the start year in `src/lib/experience.ts`, never typed into copy, so the figure stays current.

@@ -8,6 +8,7 @@ import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
 import penginapanIllustration from "@/assets/local/illustration-penginapan.webp";
 import umkmIllustration from "@/assets/local/illustration-umkm.webp";
 import wisataIllustration from "@/assets/local/illustration-wisata.webp";
+import { AboutSection } from "@/components/about-section";
 import { ReviewCategoryMarquee } from "@/components/review-category-marquee";
 import logoNb from "@/assets/local/logo-nb.webp";
 import { REVIEW_REELS } from "@/data/review-reels";
@@ -220,7 +221,7 @@ function Index() {
             <span className="font-logo text-base font-bold min-[400px]:text-xl">
               Nasution Boy
               <span className="block font-sans text-[9px] font-medium uppercase opacity-75 min-[400px]:text-[10px]">
-                Content creator · Jawa Barat
+                Kreator · Branding &amp; Marketing
               </span>
             </span>
           </a>
@@ -228,6 +229,9 @@ function Index() {
           <nav aria-label="Navigasi utama" className="flex items-center gap-5">
             <a href="#review" className="creator-nav-link hidden text-sm sm:block">
               Review
+            </a>
+            <a href="#tentang" className="creator-nav-link hidden text-sm sm:block">
+              Tentang
             </a>
             <a href="#galeri" className="creator-nav-link hidden text-sm sm:block">
               Galeri
@@ -379,6 +383,8 @@ function Index() {
             )}
           </div>
         </section>
+
+        <AboutSection contactUrl={IG_DM_URL} />
 
         <PhotoGallery />
 
