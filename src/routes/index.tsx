@@ -169,7 +169,7 @@ function Index() {
 
   return (
     <div className="creator-site bg-background text-foreground">
-      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+      <section className="creator-hero relative isolate overflow-hidden bg-ink text-ink-foreground">
         <video
           ref={heroVideoRef}
           src={heroVideo}
@@ -224,9 +224,6 @@ function Index() {
         </header>
 
         <div className="creator-hero-content mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8">
-          <p className="mb-6 flex items-center gap-2 text-xs font-medium uppercase">
-            <MapPin className="h-4 w-4" aria-hidden="true" /> Cerita dari Jawa Barat
-          </p>
           <h1 className="font-logo text-5xl font-bold leading-none min-[400px]:text-6xl sm:text-8xl">
             Nasution Boy<span className="text-bronze">.</span>
           </h1>

@@ -54,3 +54,5 @@
 - [x] Limit the photo gallery to photos that feature the creator himself (27 posts, 49 photos)
 - [x] Make each gallery frame follow its photo's shape (no empty bands, no cropping)
 - [x] Cinematic noodle-spill video (from a real noodle photo) as the homepage hero banner
+- [x] Fit the hero banner to the video's 16:9 shape; remove the "Cerita dari Jawa Barat" line
+- [ ] Recolor the site to an elegant black and brown palette (per uploaded reference)
