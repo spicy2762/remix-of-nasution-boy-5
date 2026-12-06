@@ -424,15 +424,15 @@ function Index() {
               </div>
             </div>
 
-            <div className="creator-slider mt-6 lg:grid lg:max-w-5xl lg:grid-cols-3 lg:gap-5">
+            <div className="creator-slider mt-6 lg:grid lg:grid-cols-4 lg:gap-5">
               {visibleReels.map((reel) => (
-                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide group block basis-[72%] sm:basis-[44%] lg:basis-auto">
-                  <div className="relative overflow-hidden rounded-sm bg-ink">
+                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-auto">
+                  <div className="relative aspect-[9/16] overflow-hidden rounded-sm bg-ink">
                     <img
                       src={reel.cover}
                       alt={`Sampul review ${reel.title}`}
                       loading="lazy"
-                      className="aspect-[9/12] w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105"
                     />
                     <div className="creator-reel-overlay absolute inset-0" />
                     <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-sm font-semibold text-ink-foreground">
