@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2d41eb51-7c47-4f15-9b9b-bc4328f3e5a9",
-  "project_id": "98d0ee2a-bb4e-4c6a-aff1-53d613569b15",
-  "url": "/__l5e/assets-v1/2d41eb51-7c47-4f15-9b9b-bc4328f3e5a9/illustration-penginapan.webp",
-  "r2_key": "a/v1/98d0ee2a-bb4e-4c6a-aff1-53d613569b15/2d41eb51-7c47-4f15-9b9b-bc4328f3e5a9/illustration-penginapan.webp",
-  "original_filename": "illustration-penginapan.webp",
-  "size": 30174,
   "content_type": "image/webp",
-  "created_at": "2026-12-06T13:36:53Z"
+  "created_at": "2026-12-06T13:36:53Z",
+  "original_filename": "illustration-penginapan.webp",
+  "project_id": "4b522d32-1457-448f-ad13-02ff720d49d4",
+  "r2_key": "a/v1/4b522d32-1457-448f-ad13-02ff720d49d4/2d41eb51-7c47-4f15-9b9b-bc4328f3e5a9/illustration-penginapan.webp",
+  "size": 30174,
+  "url": "/__l5e/assets-v1/2d41eb51-7c47-4f15-9b9b-bc4328f3e5a9/illustration-penginapan.webp",
+  "version": 1
 }
