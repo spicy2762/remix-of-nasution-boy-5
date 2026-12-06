@@ -1,8 +1,8 @@
 # Migration Roadmap — Nasution Boy
 
-- [ ] Match category image frames to the square artwork and verify mobile/desktop
-- [ ] Bring the additional-review button closer and ensure clicking reveals the newly added Reels
-- [ ] Give category and Reel image frames gently curved corners
+- [x] Match category image frames to the square artwork and verify mobile/desktop
+- [x] Bring the additional-review button closer and ensure clicking reveals the newly added Reels
+- [x] Give category and Reel image frames gently curved corners
 
 - [x] Import all 416 publicly accessible Reels (402 new), preserve existing reviews, compress covers to WebP, prevent duplicates, and verify incremental loading/filters/layout
 - [x] Import every additional publicly accessible Reel from @nasutionboy, deduplicate existing entries, compress covers to WebP, and verify filters/layout (14 total; Instagram exposes the latest 12 while logged out)
