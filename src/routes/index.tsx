@@ -266,9 +266,9 @@ function Index() {
             </p>
           </div>
 
-          <div className="creator-slider mt-9 lg:grid lg:grid-cols-4 lg:gap-6">
+          <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-6">
             {REVIEW_CATEGORIES.map((item, i) => (
-              <article key={item.title} style={{ animationDelay: `${i * -2.5}s` }} className="creator-slide group min-w-0 basis-[68%] sm:basis-[42%] lg:basis-auto">
+              <article key={item.title} style={{ animationDelay: `${i * -2.5}s` }} className="group min-w-0">
                 <div className="creator-artwork creator-float relative aspect-square">
                   <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
                     <img
@@ -280,7 +280,7 @@ function Index() {
                     <span className="creator-shine pointer-events-none absolute inset-0" aria-hidden="true" />
                   </div>
                 </div>
-                <h3 className="mt-4 text-2xl leading-tight">{item.title}</h3>
+                <h3 className="mt-4 text-lg leading-tight sm:text-2xl">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
               </article>
             ))}
