@@ -64,7 +64,7 @@ const REVIEW_REELS = [
   },
   {
     title: "Sandal Callum 3Second",
-    category: "Produk & UMKM",
+    category: "Lifestyle",
     wilayah: "Bandung",
     description: "Callum Slip On Sandal: simple, modern, strap bisa disetel sesuai kaki.",
     url: "https://www.instagram.com/reel/DgU1MpTvmaH/",
@@ -73,6 +73,7 @@ const REVIEW_REELS = [
 ];
 
 const REVIEW_REGIONS = ["Semua", ...Array.from(new Set(REVIEW_REELS.map((reel) => reel.wilayah)))];
+const REVIEW_REEL_CATEGORIES = ["Semua", ...Array.from(new Set(REVIEW_REELS.map((reel) => reel.category)))];
 
 const REVIEW_CATEGORIES = [
   {
@@ -193,10 +194,12 @@ function Index() {
   const [activeBenefit, setActiveBenefit] = useState(0);
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
-  const visibleReels =
-    activeRegion === "Semua"
-      ? REVIEW_REELS
-      : REVIEW_REELS.filter((reel) => reel.wilayah === activeRegion);
+  const [activeCategory, setActiveCategory] = useState("Semua");
+  const visibleReels = REVIEW_REELS.filter(
+    (reel) =>
+      (activeRegion === "Semua" || reel.wilayah === activeRegion) &&
+      (activeCategory === "Semua" || reel.category === activeCategory),
+  );
 
   return (
     <div className="creator-site bg-background text-foreground">
@@ -329,18 +332,32 @@ function Index() {
               <span className="italic text-primary">reviewnya.</span>
             </h3>
 
-            <div role="group" aria-label="Saring review berdasarkan wilayah" className="mt-5 flex flex-wrap gap-2">
-              {REVIEW_REGIONS.map((region) => (
-                <button
-                  key={region}
-                  type="button"
-                  aria-pressed={activeRegion === region}
-                  onClick={() => setActiveRegion(region)}
-                  className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
-                >
-                  {region}
-                </button>
-              ))}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Saring review berdasarkan kategori"
+                value={activeCategory}
+                onChange={(event) => setActiveCategory(event.target.value)}
+                className="creator-chip-select rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {REVIEW_REEL_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+              <div role="group" aria-label="Saring review berdasarkan wilayah" className="creator-chip-row flex min-w-0 flex-1 basis-36 flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+                {REVIEW_REGIONS.map((region) => (
+                  <button
+                    key={region}
+                    type="button"
+                    aria-pressed={activeRegion === region}
+                    onClick={() => setActiveRegion(region)}
+                    className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
+                  >
+                    {region}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="creator-slider mt-6 lg:grid lg:max-w-5xl lg:grid-cols-3 lg:gap-5">
@@ -366,6 +383,11 @@ function Index() {
                 </a>
               ))}
             </div>
+            {visibleReels.length === 0 && (
+              <p className="mt-6 py-6 text-sm text-muted-foreground">
+                Belum ada review untuk filter ini, coba pilih yang lain.
+              </p>
+            )}
           </div>
         </section>
 

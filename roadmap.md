@@ -21,3 +21,4 @@
 - [x] Add review reel "Kafe Vintage Garut" (https://www.instagram.com/reel/C5vPk95xBVy/) to the review section
 - [x] Add review reel "Ngopi di Kafe Garut" (https://www.instagram.com/reel/C53DIg-xg5H/) to the review section
 - [x] Add review reel "Sandal Callum 3Second" (https://www.instagram.com/reel/DgU1MpTvmaH/) to the review section
+- [x] Split reviews by category (kuliner, penginapan, lifestyle, etc.); category filter as a compact dropdown, region as chips

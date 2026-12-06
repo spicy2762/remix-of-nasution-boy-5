@@ -309,6 +309,18 @@
   color: var(--primary-foreground);
 }
 
+.creator-chip-row {
+  scrollbar-width: none;
+}
+
+.creator-chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.creator-chip-select {
+  cursor: pointer;
+}
+
 .creator-collab-panel {
   background: linear-gradient(
     135deg,
