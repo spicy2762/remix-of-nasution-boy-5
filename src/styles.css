@@ -761,3 +761,6 @@
 @keyframes creator-marquee {
   to { transform: translateX(-50%); }
 }
+.creator-marquee:hover .creator-marquee-track,
+.creator-marquee:focus-within .creator-marquee-track,
+.creator-marquee:focus .creator-marquee-track { animation-play-state: paused; }

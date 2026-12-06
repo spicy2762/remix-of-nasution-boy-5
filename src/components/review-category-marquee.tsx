@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
 
 export type ReviewCategory = { title: string; description: string; image: string };
 
@@ -38,14 +37,6 @@ export function ReviewCategoryMarquee({ categories }: { categories: ReviewCatego
           )}
         </ul>
       </div>
-      <button
-        type="button"
-        onClick={() => setPlaying((value) => !value)}
-        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
-      >
-        {playing ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
-        {playing ? "Jeda geseran" : "Putar geseran"}
-      </button>
     </div>
   );
 }
