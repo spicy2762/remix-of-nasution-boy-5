@@ -8,6 +8,7 @@ import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
 import penginapanIllustration from "@/assets/local/illustration-penginapan.webp";
 import umkmIllustration from "@/assets/local/illustration-umkm.webp";
 import wisataIllustration from "@/assets/local/illustration-wisata.webp";
+import { ReviewCategoryMarquee } from "@/components/review-category-marquee";
 import logoNb from "@/assets/local/logo-nb.webp";
 import { REVIEW_REELS } from "@/data/review-reels";
 import { CollabRequestForm } from "@/components/collab-request-form";
@@ -295,29 +296,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4 lg:gap-6">
-            {REVIEW_CATEGORIES.map((item, i) => (
-              <article
-                key={item.title}
-                style={{ "--creator-delay": `${i * 90}ms` } as CSSProperties}
-                className="creator-reveal min-w-0 border-b border-border pb-4"
-              >
-                <div className="aspect-square w-full max-w-40 overflow-hidden rounded-xl">
-                  <img
-                    src={item.image}
-                    alt={`Ilustrasi ${item.title}`}
-                    width={512}
-                    height={512}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <h3 className="mt-3 font-sans text-sm font-semibold leading-5 sm:text-base">{item.title}</h3>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">{item.description}</p>
-              </article>
-            ))}
-          </div>
+          <ReviewCategoryMarquee categories={REVIEW_CATEGORIES} />
 
           <div className="mt-8 border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase text-primary">Review terbaru</p>
