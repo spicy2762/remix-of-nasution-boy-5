@@ -432,3 +432,22 @@
     font-size: 72px;
   }
 }
+
+/* Mobile/tablet swipe slider; becomes a grid at lg via utility classes */
+.creator-slider {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  margin-inline: -1.5rem;
+  padding-inline: 1.5rem;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.creator-slider::-webkit-scrollbar { display: none; }
+.creator-slide { flex-shrink: 0; scroll-snap-align: start; }
+@media (min-width: 64rem) {
+  .creator-slider { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
+}

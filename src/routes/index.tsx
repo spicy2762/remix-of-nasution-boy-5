@@ -266,9 +266,9 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
+          <div className="creator-slider mt-9 lg:grid lg:grid-cols-4 lg:gap-6">
             {REVIEW_CATEGORIES.map((item) => (
-              <article key={item.title} className="group min-w-0">
+              <article key={item.title} className="creator-slide group min-w-0 basis-[68%] sm:basis-[42%] lg:basis-auto">
                 <div className="creator-artwork relative aspect-square">
                   <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
                     <img
@@ -293,9 +293,9 @@ function Index() {
               <span className="italic text-primary">reviewnya.</span>
             </h3>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:max-w-5xl">
+            <div className="creator-slider mt-6 lg:grid lg:max-w-5xl lg:grid-cols-3 lg:gap-5">
               {REVIEW_REELS.map((reel) => (
-                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="group block">
+                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide group block basis-[72%] sm:basis-[44%] lg:basis-auto">
                   <div className="relative overflow-hidden rounded-sm bg-ink">
                     <img
                       src={reel.cover}
@@ -375,9 +375,9 @@ function Index() {
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 self-start border-t border-border sm:grid-cols-3">
+          <ul className="flex flex-wrap gap-2 self-start">
             {COVERAGE_CITIES.map((city) => (
-              <li key={city} className="flex items-center border-b border-border py-4">
+              <li key={city} className="rounded-full border border-border px-3.5 py-2">
                 <span className="text-sm font-medium">{city}</span>
               </li>
             ))}
@@ -399,9 +399,9 @@ function Index() {
               </p>
             </div>
 
-            <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-10 lg:grid-cols-4">
+            <ul className="creator-slider mt-7 lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-4">
               {COLLAB_FORMATS.map((item) => (
-                <li key={item.title} className="creator-collab-tile rounded-xl p-3.5 sm:p-5">
+                <li key={item.title} className="creator-slide creator-collab-tile basis-[70%] rounded-xl p-4 sm:basis-[40%] sm:p-5 lg:basis-auto">
                   <h3 className="text-lg leading-snug sm:text-2xl">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-5 opacity-70 sm:mt-2 sm:leading-6">
                     {item.description}
