@@ -133,6 +133,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const REEL_BATCH = 12;
+
 function Index() {
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -155,17 +157,34 @@ function Index() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     // Autoplay is skipped for visitors who ask for reduced motion; the poster stays.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) heroVideoRef.current?.pause();
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
+    if (!("IntersectionObserver" in window)) return;
+    // Stop decoding the banner video once it is scrolled out of view.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
   const [activeBenefit, setActiveBenefit] = useState(0);
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
   const [activeCategory, setActiveCategory] = useState("Semua");
+  // Only a first batch of review cards is rendered; more are added as the list is swiped.
+  const [reelCount, setReelCount] = useState(REEL_BATCH);
   const visibleReels = REVIEW_REELS.filter(
     (reel) =>
       (activeRegion === "Semua" || reel.wilayah === activeRegion) &&
       (activeCategory === "Semua" || reel.category === activeCategory),
   );
+
+  const shownReels = visibleReels.slice(0, reelCount);
 
   return (
     <div className="creator-site bg-background text-foreground">
@@ -312,7 +331,7 @@ function Index() {
               <select
                 aria-label="Saring review berdasarkan kategori"
                 value={activeCategory}
-                onChange={(event) => setActiveCategory(event.target.value)}
+                onChange={(event) => { setActiveCategory(event.target.value); setReelCount(REEL_BATCH); }}
                 className="creator-chip-select rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {REVIEW_REEL_CATEGORIES.map((category) => (
@@ -327,7 +346,7 @@ function Index() {
                     key={region}
                     type="button"
                     aria-pressed={activeRegion === region}
-                    onClick={() => setActiveRegion(region)}
+                    onClick={() => { setActiveRegion(region); setReelCount(REEL_BATCH); }}
                     className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
                   >
                     {region}
@@ -342,8 +361,14 @@ function Index() {
               role="region"
               aria-label="Daftar review, geser untuk melihat lebih banyak"
               tabIndex={0}
+              onScroll={(event) => {
+                const list = event.currentTarget;
+                if (reelCount < visibleReels.length && list.scrollLeft + list.clientWidth * 3 > list.scrollWidth) {
+                  setReelCount((count) => count + REEL_BATCH);
+                }
+              }}
             >
-              {visibleReels.map((reel) => (
+              {shownReels.map((reel) => (
                 <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-[23%]">
                   <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                     <img

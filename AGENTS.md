@@ -35,3 +35,4 @@ use the editor.
 - Photo gallery metadata lives in `src/data/gallery-photos.ts` and holds only photos that feature the creator himself (no place or food shots); keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
 - Gallery frames take each photo's own aspect ratio at a shared row height instead of one fixed frame shape, so photos are neither cropped nor letterboxed.
 - Homepage hero is a local, muted, looping MP4 (`src/assets/local/hero-mie-tumpah.mp4`) with a WebP poster; it pauses under reduced motion and stays bundled for portable hosting.
+- Homepage review list renders reels in batches (`REEL_BATCH`) that grow as the slider is swiped, and the hero video pauses off-screen; rendering all reels at once made the page ~10x heavier.
