@@ -16,4 +16,5 @@
 - [x] Add Kuliner & Kafe example review reel (https://www.instagram.com/reel/DJd0Yucyv4g/) to the review section
 - [x] Add Hotel & Penginapan example review reel (https://www.instagram.com/reel/DJBUZp4y4qY/) to the review section
 - [x] Add Tempat Wisata example review reel (https://www.instagram.com/reel/DHspO7gSEUx/) to the review section
-- [x] Fix duplicated play button on reel covers (Instagram og:image already has one baked in)
+- [x] Fix duplicated play button on reel covers (Instagram og:image already has one baked in)- [x] Show "Yang saya review" categories as a 2x2 grid instead of a slider
+- [x] Remove "Cerita kolaborasi" section from the homepage

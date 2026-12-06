@@ -1,6 +1,6 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, MapPin, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MapPin } from "lucide-react";
 
 import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
 import kulinerIllustration from "@/assets/illustration-kuliner.webp.asset.json";
@@ -8,7 +8,6 @@ import penginapanIllustration from "@/assets/illustration-penginapan.webp.asset.
 import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
 import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
 import logoNb from "@/assets/logo-nb.webp.asset.json";
-import reelCallumCover from "@/assets/reel-callum-cover.webp.asset.json";
 import reelHotelCover from "@/assets/reel-hotel-nimo.webp.asset.json";
 import reelKulinerCover from "@/assets/reel-kuliner-sasakala.webp.asset.json";
 import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
@@ -19,7 +18,6 @@ import { Button } from "@/components/ui/button";
 const IG_DM_URL = "https://ig.me/m/nasutionboy";
 const IG_PROFILE_URL = "https://www.instagram.com/nasutionboy";
 const TIKTOK_URL = "https://www.tiktok.com/@nasution.boy";
-const CALLUM_REEL_URL = "https://www.instagram.com/reel/DgU1MpTvmaH/";
 const REVIEW_REELS = [
   {
     title: "Resto Sunda Sasakala",
@@ -314,52 +312,6 @@ function Index() {
                 </a>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className="border-y border-border bg-secondary/40" aria-labelledby="work-title">
-          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:px-8">
-            <div>
-              <p className="text-xs font-semibold uppercase text-primary">Cerita kolaborasi</p>
-              <h2 id="work-title" className="mt-3 text-4xl leading-tight sm:text-5xl">
-                Cerita produk,
-                <br />
-                <span className="italic">bukan sekadar promosi.</span>
-              </h2>
-              <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
-                Callum × 3Second. Dari konsep cerita dan arahan shooting, sampai konten yang tayang
-                di Instagram.
-              </p>
-              <Button asChild variant="link" className="mt-5 h-auto px-0 py-2">
-                <Link to="/storyline-callum">
-                  Lihat storyline Callum <ArrowUpRight />
-                </Link>
-              </Button>
-            </div>
-
-            <a
-              href={CALLUM_REEL_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Tonton Reel Callum × 3Second di Instagram"
-              className="group relative mx-auto block w-full max-w-[310px] overflow-hidden rounded-sm bg-ink"
-            >
-              <img
-                src={reelCallumCover.url}
-                alt="Cover Reel sandal Callum dari 3Second"
-                loading="lazy"
-                className="aspect-[9/12] w-full object-cover object-top"
-              />
-              <div className="creator-reel-overlay absolute inset-0" />
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ink-foreground/70 bg-ink/20 text-ink-foreground transition-transform motion-safe:group-hover:scale-110">
-                  <Play className="ml-1 h-5 w-5 fill-current" aria-hidden="true" />
-                </span>
-              </span>
-              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-5 text-sm font-semibold text-ink-foreground">
-                Callum × 3Second <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-              </span>
-            </a>
           </div>
         </section>
 
