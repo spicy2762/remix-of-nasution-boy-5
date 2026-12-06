@@ -43,4 +43,12 @@ describe("REVIEW_REELS", () => {
     expect(added?.description.length).toBeGreaterThan(0);
     expect(added?.cover.length).toBeGreaterThan(0);
   });
+
+  it("provides a thumbnail and accurate source width for every Reel", () => {
+    for (const reel of REVIEW_REELS) {
+      expect(reel.coverThumb.length).toBeGreaterThan(0);
+      expect(reel.coverWidth).toBeGreaterThanOrEqual(320);
+      expect(reel.coverWidth).toBeLessThanOrEqual(640);
+    }
+  });
 });

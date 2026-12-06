@@ -1,5 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Optimize local media with responsive WebP sizes, lazy loading, async decoding, and stable image dimensions
+
 - [x] Bundle all site content and media locally, add Vercel build configuration, and verify every route uses local media without CDN requests
 - [x] Remove the additional-review button and keep all filtered reviews accessible in a horizontal list
 - [x] Remove jenis kerja sama, jumlah orang, and ide konsep fields from the collaboration form and format the copied DM neatly

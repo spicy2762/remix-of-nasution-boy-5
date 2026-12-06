@@ -166,6 +166,9 @@ function Index() {
         <img
           src={heroIllustration}
           alt="Ilustrasi kreator muda membawa kamera di kebun teh Jawa Barat"
+          width={1600}
+          height={900}
+          decoding="async"
           className="creator-hero-image creator-hero-drift absolute inset-0 -z-20 h-full w-full object-cover"
           fetchPriority="high"
         />
@@ -179,6 +182,7 @@ function Index() {
               alt=""
               width={48}
               height={48}
+              decoding="async"
               className="h-10 w-10 shrink-0 object-contain min-[400px]:h-12 min-[400px]:w-12"
             />
             <span className="font-logo text-base font-bold min-[400px]:text-xl">
@@ -271,7 +275,10 @@ function Index() {
                   <img
                     src={item.image}
                     alt={`Ilustrasi ${item.title}`}
+                    width={512}
+                    height={512}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain"
                   />
                 </div>
@@ -328,9 +335,13 @@ function Index() {
                 <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-[23%]">
                   <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                     <img
-                      src={reel.cover}
+                      src={reel.coverThumb}
+                      srcSet={`${reel.coverThumb} 320w, ${reel.cover} ${reel.coverWidth}w`}
+                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 32vw, 62vw"
                       alt={`Sampul review ${reel.title}`}
                       loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       className="h-full w-full object-contain object-center"
                     />
                   </div>

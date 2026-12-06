@@ -94,7 +94,11 @@ function StorylineCallumPage() {
                 <img
                   src={pageUrl}
                   alt={`Storyline Callum x 3Second, halaman ${idx + 1}`}
-                  loading={idx < 2 ? "eager" : "lazy"}
+                  width={1191}
+                  height={1684}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   className="w-full rounded-sm bg-background shadow-2xl ring-1 ring-ink-foreground/10"
                 />
               </a>
