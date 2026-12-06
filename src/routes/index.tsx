@@ -22,6 +22,7 @@ import reelJaztifyCover from "@/assets/reel-jaztify-tournament-garut.webp.asset.
 import reelChinPavilionCover from "@/assets/reel-chin-pavilion-garut.webp.asset.json";
 import reelDapoerNyundaCover from "@/assets/reel-dapoer-nyunda-garut.webp.asset.json";
 import { CollabRequestForm } from "@/components/collab-request-form";
+import { ReelSuggestForm } from "@/components/reel-suggest-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 
@@ -451,6 +452,26 @@ function Index() {
                 Belum ada review untuk filter ini, coba pilih yang lain.
               </p>
             )}
+          </div>
+        </section>
+
+        <section
+          id="saran-kategori"
+          className="mx-auto max-w-3xl scroll-mt-6 px-6 py-16 lg:px-8 lg:py-20"
+          aria-labelledby="saran-title"
+        >
+          <p className="text-xs font-semibold uppercase text-primary">Bantu nyariin</p>
+          <h2 id="saran-title" className="mt-3 text-4xl sm:text-5xl">
+            Saran kategori
+            <br />
+            <span className="italic text-primary">& wilayah Reel.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
+            Tempel caption atau transkrip Reel, terus model AI akan nyaranin kategori dan wilayah
+            yang paling cocok — biar tinggal dipakai buat ngisi filter review.
+          </p>
+          <div className="mt-8">
+            <ReelSuggestForm />
           </div>
         </section>
 
