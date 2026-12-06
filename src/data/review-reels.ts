@@ -847,7 +847,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Sandal Callum 3Second",
     category: "Lifestyle",
-    wilayah: "Bandung",
+    wilayah: "Garut",
     description: "Callum Slip On Sandal: simple, modern, strap bisa disetel sesuai kaki.",
     url: "https://www.instagram.com/reel/DgU1MpTvmaH/",
     cover: reelCover0,
@@ -4177,7 +4177,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "REKOMENDASI TEMPAT NGOPI SANTAI DI JOGJA‼️",
     category: "Kuliner & Kafe",
-    wilayah: "Depok",
+    wilayah: "Yogyakarta",
     description: "@hyuracoffee.co",
     url: "https://www.instagram.com/reel/CtQlMewrXRh/",
     cover: reelCover333,
@@ -4187,7 +4187,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Tempat Ngopi Santai dan Cocok Buat Nongki di Jogja !!!",
     category: "Kuliner & Kafe",
-    wilayah: "Depok",
+    wilayah: "Yogyakarta",
     description: "@hyuracoffee.co",
     url: "https://www.instagram.com/reel/CtJpq_HrIZY/",
     cover: reelCover334,

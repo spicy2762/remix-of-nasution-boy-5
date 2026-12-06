@@ -51,4 +51,18 @@ describe("REVIEW_REELS", () => {
       expect(reel.coverWidth).toBeLessThanOrEqual(640);
     }
   });
+
+  it("labels the Jogja coffee Reels as Yogyakarta instead of Depok", () => {
+    expect(REVIEW_REELS.some((reel) => reel.wilayah === "Depok")).toBe(false);
+    for (const code of ["CtQlMewrXRh", "CtJpq_HrIZY"]) {
+      const reel = REVIEW_REELS.find((item) => item.url.endsWith(`/${code}/`));
+      expect(reel?.wilayah).toBe("Yogyakarta");
+    }
+  });
+
+  it("places the Sandal Callum review in Garut", () => {
+    const reel = REVIEW_REELS.find((item) => item.url.endsWith("/DgU1MpTvmaH/"));
+    expect(reel?.title).toBe("Sandal Callum 3Second");
+    expect(reel?.wilayah).toBe("Garut");
+  });
 });
