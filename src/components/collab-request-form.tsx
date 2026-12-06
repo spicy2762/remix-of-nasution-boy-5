@@ -3,7 +3,6 @@ import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
-  COLLAB_HEADCOUNTS,
   buildCollabMessage,
   copyToClipboard,
   type CollabFormValues,
@@ -13,14 +12,11 @@ const IG_DM_URL = "https://ig.me/m/nasutionboy";
 
 type FieldErrors = Partial<Record<keyof CollabFormValues, string>>;
 
-function emptyValues(formats: string[]): CollabFormValues {
+function emptyValues(): CollabFormValues {
   return {
     nama: "",
     usaha: "",
-    jenis: formats[0] ?? "",
     kota: "",
-    jumlahOrang: COLLAB_HEADCOUNTS[0] ?? "",
-    ide: "",
     kontak: "",
   };
 }
@@ -33,8 +29,8 @@ function validate(values: CollabFormValues): FieldErrors {
   return errors;
 }
 
-export function CollabRequestForm({ formats }: { formats: string[] }) {
-  const [values, setValues] = useState<CollabFormValues>(() => emptyValues(formats));
+export function CollabRequestForm() {
+  const [values, setValues] = useState<CollabFormValues>(emptyValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sentMessage, setSentMessage] = useState("");
   const [copied, setCopied] = useState(false);
@@ -92,7 +88,7 @@ export function CollabRequestForm({ formats }: { formats: string[] }) {
             onClick={() => {
               setSentMessage("");
               setCopied(false);
-              setValues(emptyValues(formats));
+              setValues(emptyValues());
             }}
           >
             Isi ulang
@@ -145,24 +141,6 @@ export function CollabRequestForm({ formats }: { formats: string[] }) {
       </div>
 
       <div className="grid gap-1.5">
-        <label className="creator-field-label" htmlFor="collab-jenis">
-          Jenis kerja sama
-        </label>
-        <select
-          id="collab-jenis"
-          className="creator-field"
-          value={values.jenis}
-          onChange={(event) => update("jenis", event.target.value)}
-        >
-          {formats.map((format) => (
-            <option key={format} value={format}>
-              {format}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="grid gap-1.5">
         <label className="creator-field-label" htmlFor="collab-kota">
           Kota / lokasi
         </label>
@@ -180,42 +158,6 @@ export function CollabRequestForm({ formats }: { formats: string[] }) {
             {errors.kota}
           </p>
         )}
-      </div>
-
-      <div className="grid gap-1.5 sm:col-span-2">
-        <span className="creator-field-label" id="collab-orang-label">
-          Jumlah orang yang datang
-        </span>
-        <div
-          role="group"
-          aria-labelledby="collab-orang-label"
-          className="flex flex-wrap gap-2"
-        >
-          {COLLAB_HEADCOUNTS.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={values.jumlahOrang === option}
-              onClick={() => update("jumlahOrang", option)}
-              className="creator-segment rounded-full px-3.5 py-1.5 text-xs font-medium"
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid gap-1.5 sm:col-span-2">
-        <label className="creator-field-label" htmlFor="collab-ide">
-          Ide konsep <span className="font-normal opacity-60">(opsional)</span>
-        </label>
-        <textarea
-          id="collab-ide"
-          className="creator-field min-h-24 resize-y"
-          value={values.ide}
-          onChange={(event) => update("ide", event.target.value)}
-          placeholder="Ceritain brief, produk, atau konsep video yang kamu mau."
-        />
       </div>
 
       <div className="grid gap-1.5 sm:col-span-2">

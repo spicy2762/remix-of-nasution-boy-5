@@ -1,14 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
 
-import pdfAsset from "@/assets/arahan-shooting-callum.asset.json";
-import page1 from "@/assets/callum-page-1.webp.asset.json";
-import page2 from "@/assets/callum-page-2.webp.asset.json";
-import page3 from "@/assets/callum-page-3.webp.asset.json";
-import page4 from "@/assets/callum-page-4.webp.asset.json";
-import page5 from "@/assets/callum-page-5.webp.asset.json";
+import pdfAsset from "@/assets/local/arahan-shooting-callum.pdf";
+import page1 from "@/assets/local/callum-page-1.webp";
+import page2 from "@/assets/local/callum-page-2.webp";
+import page3 from "@/assets/local/callum-page-3.webp";
+import page4 from "@/assets/local/callum-page-4.webp";
+import page5 from "@/assets/local/callum-page-5.webp";
 
-const STORYLINE_PAGES = [page1.url, page2.url, page3.url, page4.url, page5.url];
+const STORYLINE_PAGES = [page1, page2, page3, page4, page5];
 const PDF_FILENAME = "Arahan_Shooting_Callum_Nasution_Boy.pdf";
 
 export const Route = createFileRoute("/storyline-callum")({
@@ -43,7 +43,7 @@ function StorylineCallumPage() {
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" /> Kembali
           </Link>
           <a
-            href={pdfAsset.url}
+            href={pdfAsset}
             download={PDF_FILENAME}
             className="flex items-center gap-2 rounded-sm bg-bronze px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-bronze-foreground hover:bg-bronze/90"
           >
@@ -104,7 +104,7 @@ function StorylineCallumPage() {
 
         <div className="mt-12 text-center">
           <a
-            href={pdfAsset.url}
+            href={pdfAsset}
             download={PDF_FILENAME}
             className="inline-flex items-center gap-2 rounded-sm bg-bronze px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-bronze-foreground hover:bg-bronze/90"
           >

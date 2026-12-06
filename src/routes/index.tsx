@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, Check, MapPin } from "lucide-react";
 
-import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
-import kulinerIllustration from "@/assets/illustration-kuliner.webp.asset.json";
-import penginapanIllustration from "@/assets/illustration-penginapan.webp.asset.json";
-import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
-import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
-import logoNb from "@/assets/logo-nb.webp.asset.json";
+import heroIllustration from "@/assets/local/illustration-creator.webp";
+import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
+import penginapanIllustration from "@/assets/local/illustration-penginapan.webp";
+import umkmIllustration from "@/assets/local/illustration-umkm.webp";
+import wisataIllustration from "@/assets/local/illustration-wisata.webp";
+import logoNb from "@/assets/local/logo-nb.webp";
 import { REVIEW_REELS } from "@/data/review-reels";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { ReelSuggestForm } from "@/components/reel-suggest-form";
@@ -24,22 +24,22 @@ const REVIEW_CATEGORIES = [
   {
     title: "Kuliner & Kafe",
     description: "Rasa lokal & tempat ngopi.",
-    image: kulinerIllustration.url,
+    image: kulinerIllustration,
   },
   {
     title: "Tempat Wisata",
     description: "Alam & destinasi liburan.",
-    image: wisataIllustration.url,
+    image: wisataIllustration,
   },
   {
     title: "Hotel & Penginapan",
     description: "Hotel, villa & glamping.",
-    image: penginapanIllustration.url,
+    image: penginapanIllustration,
   },
   {
     title: "Produk & UMKM",
     description: "Produk lokal & usaha pilihan.",
-    image: umkmIllustration.url,
+    image: umkmIllustration,
   },
 ];
 
@@ -154,34 +154,17 @@ function Index() {
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
   const [activeCategory, setActiveCategory] = useState("Semua");
-  const [visibleCount, setVisibleCount] = useState(12);
-  const reelListRef = useRef<HTMLDivElement>(null);
-  const nextReelIndexRef = useRef<number | null>(null);
-  useEffect(() => {
-    const index = nextReelIndexRef.current;
-    if (index === null) return;
-    const nextReel = reelListRef.current?.children.item(index);
-    if (nextReel instanceof HTMLElement) {
-      nextReel.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        block: "nearest",
-        inline: "start",
-      });
-    }
-    nextReelIndexRef.current = null;
-  }, [visibleCount]);
   const visibleReels = REVIEW_REELS.filter(
     (reel) =>
       (activeRegion === "Semua" || reel.wilayah === activeRegion) &&
       (activeCategory === "Semua" || reel.category === activeCategory),
   );
-  const displayedReels = visibleReels.slice(0, visibleCount);
 
   return (
     <div className="creator-site bg-background text-foreground">
       <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
         <img
-          src={heroIllustration.url}
+          src={heroIllustration}
           alt="Ilustrasi kreator muda membawa kamera di kebun teh Jawa Barat"
           className="creator-hero-image creator-hero-drift absolute inset-0 -z-20 h-full w-full object-cover"
           fetchPriority="high"
@@ -192,7 +175,7 @@ function Index() {
         <header className="creator-hero-enter mx-auto flex max-w-6xl items-center justify-between gap-4 bg-ink/50 px-6 py-5 lg:px-8">
           <a href="#" aria-label="Nasution Boy — halaman utama" className="flex items-center gap-3">
             <img
-              src={logoNb.url}
+              src={logoNb}
               alt=""
               width={48}
               height={48}
@@ -310,10 +293,7 @@ function Index() {
               <select
                 aria-label="Saring review berdasarkan kategori"
                 value={activeCategory}
-                onChange={(event) => {
-                  setActiveCategory(event.target.value);
-                  setVisibleCount(12);
-                }}
+                onChange={(event) => setActiveCategory(event.target.value)}
                 className="creator-chip-select rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {REVIEW_REEL_CATEGORIES.map((category) => (
@@ -328,10 +308,7 @@ function Index() {
                     key={region}
                     type="button"
                     aria-pressed={activeRegion === region}
-                    onClick={() => {
-                      setActiveRegion(region);
-                      setVisibleCount(12);
-                    }}
+                    onClick={() => setActiveRegion(region)}
                     className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
                   >
                     {region}
@@ -340,19 +317,15 @@ function Index() {
               </div>
             </div>
 
-            {visibleCount < visibleReels.length && (
-              <div className="mt-4 flex justify-end">
-                <Button type="button" variant="outline" onClick={() => {
-                  nextReelIndexRef.current = displayedReels.length;
-                  setVisibleCount((count) => count + 12);
-                }}>
-                  Lihat review lainnya <ArrowDown aria-hidden="true" />
-                </Button>
-              </div>
-            )}
-            <div ref={reelListRef} key={`${activeCategory}-${activeRegion}`} className="creator-slider creator-filter-group mt-4 lg:grid lg:grid-cols-4 lg:gap-5">
-              {displayedReels.map((reel) => (
-                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-auto">
+            <div
+              key={`${activeCategory}-${activeRegion}`}
+              className="creator-slider creator-review-slider creator-filter-group mt-4"
+              role="region"
+              aria-label="Daftar review, geser untuk melihat lebih banyak"
+              tabIndex={0}
+            >
+              {visibleReels.map((reel) => (
+                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-[23%]">
                   <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                     <img
                       src={reel.cover}
@@ -530,7 +503,7 @@ function Index() {
                 </p>
               </div>
               <div className="creator-reveal min-w-0" style={{ "--creator-delay": "120ms" } as CSSProperties}>
-                <CollabRequestForm formats={COLLAB_FORMATS.map((item) => item.title)} />
+                <CollabRequestForm />
               </div>
             </div>
           </div>

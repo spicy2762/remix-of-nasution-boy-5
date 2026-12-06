@@ -1,46 +1,40 @@
 import { describe, expect, it } from "vitest";
 
-import { COLLAB_HEADCOUNTS, buildCollabMessage } from "@/lib/collab-message";
+import { buildCollabMessage } from "@/lib/collab-message";
 
 describe("buildCollabMessage", () => {
-  it("writes every filled field into the DM text", () => {
+  it("writes a neat, concise DM with the remaining fields", () => {
     const text = buildCollabMessage({
       nama: "Budi",
       usaha: "Kopi Karsa",
-      jenis: "Reels Instagram",
       kota: "Bandung",
-      jumlahOrang: "Berdua",
-      ide: "Kunjungan sore hari",
       kontak: "0812-3456-7890",
     });
 
-    expect(text).toContain("Halo Nasution Boy! Saya mau ajukan kerja sama.");
-    expect(text).toContain("Nama: Budi");
-    expect(text).toContain("Usaha: Kopi Karsa");
-    expect(text).toContain("Jenis kerja sama: Reels Instagram");
-    expect(text).toContain("Kota / lokasi: Bandung");
-    expect(text).toContain("Jumlah orang yang datang: Berdua");
-    expect(text).toContain("Ide konsep: Kunjungan sore hari");
-    expect(text).toContain("Kontak: 0812-3456-7890");
+    expect(text).toBe([
+      "Halo Nasution Boy, saya ingin mengajukan kerja sama.",
+      "",
+      "Nama: Budi",
+      "Nama usaha/brand: Kopi Karsa",
+      "Kota/lokasi: Bandung",
+      "Kontak: 0812-3456-7890",
+      "",
+      "Terima kasih.",
+    ].join("\n"));
   });
 
-  it("leaves optional lines out when the visitor skips them", () => {
+  it("leaves the optional contact line out when the visitor skips it", () => {
     const text = buildCollabMessage({
       nama: "Budi",
       usaha: "Kopi Karsa",
-      jenis: "Video review TikTok",
       kota: "Garut",
-      jumlahOrang: "Sendiri",
-      ide: "   ",
-      kontak: "",
+      kontak: "   ",
     });
 
-    expect(text).not.toContain("Ide konsep:");
     expect(text).not.toContain("Kontak:");
-    expect(text).toContain("Jumlah orang yang datang: Sendiri");
-  });
-
-  it("offers the headcount a brand can request", () => {
-    expect(COLLAB_HEADCOUNTS).toEqual(["Sendiri", "Berdua", "Rame-rame (3+ orang)"]);
+    expect(text).not.toContain("Jenis kerja sama:");
+    expect(text).not.toContain("Jumlah orang yang datang:");
+    expect(text).not.toContain("Ide konsep:");
+    expect(text.endsWith("\n\nTerima kasih.")).toBe(true);
   });
 });

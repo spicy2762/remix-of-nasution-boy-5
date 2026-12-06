@@ -1,32 +1,23 @@
 export type CollabFormValues = {
   nama: string;
   usaha: string;
-  jenis: string;
   kota: string;
-  jumlahOrang: string;
-  ide: string;
   kontak: string;
 };
 
-export const COLLAB_HEADCOUNTS = ["Sendiri", "Berdua", "Rame-rame (3+ orang)"];
-
 export function buildCollabMessage(values: CollabFormValues): string {
   const lines = [
-    "Halo Nasution Boy! Saya mau ajukan kerja sama.",
+    "Halo Nasution Boy, saya ingin mengajukan kerja sama.",
     "",
     `Nama: ${values.nama.trim()}`,
-    `Usaha: ${values.usaha.trim()}`,
-    `Jenis kerja sama: ${values.jenis.trim()}`,
-    `Kota / lokasi: ${values.kota.trim()}`,
-    `Jumlah orang yang datang: ${values.jumlahOrang.trim()}`,
+    `Nama usaha/brand: ${values.usaha.trim()}`,
+    `Kota/lokasi: ${values.kota.trim()}`,
   ];
-
-  const ide = values.ide.trim();
-  if (ide) lines.push(`Ide konsep: ${ide}`);
 
   const kontak = values.kontak.trim();
   if (kontak) lines.push(`Kontak: ${kontak}`);
 
+  lines.push("", "Terima kasih.");
   return lines.join("\n");
 }
 

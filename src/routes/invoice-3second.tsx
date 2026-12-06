@@ -13,8 +13,8 @@ import {
   Printer,
 } from "lucide-react";
 
-import logo from "@/assets/logo-nb.webp.asset.json";
-import reelCover from "@/assets/reel-callum-cover.webp.asset.json";
+import logo from "@/assets/local/logo-nb.webp";
+import reelCover from "@/assets/local/reel-callum-cover.webp";
 import { Button } from "@/components/ui/button";
 import { downloadInvoice } from "@/lib/invoice-export";
 
@@ -109,7 +109,7 @@ function InvoicePage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 items-center gap-4">
                 <div className="size-14 shrink-0 rounded-2xl border-2 border-bronze/60 p-1 sm:size-16">
-                  <img src={logo.url} alt="Logo Nasution Boy" width={64} height={64} className="h-full w-full object-contain" />
+                  <img src={logo} alt="Logo Nasution Boy" width={64} height={64} className="h-full w-full object-contain" />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate font-logo text-2xl font-bold sm:text-3xl">Nasution Boy</p>
@@ -186,7 +186,7 @@ function InvoicePage() {
               >
                 <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                   <img
-                    src={reelCover.url}
+                    src={reelCover}
                     alt="Cover Reel Instagram Sandal Callum 3Second oleh Nasution Boy"
                     width={360}
                     height={640}

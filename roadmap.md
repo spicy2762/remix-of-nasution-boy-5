@@ -1,5 +1,8 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Bundle all site content and media locally, add Vercel build configuration, and verify every route uses local media without CDN requests
+- [x] Remove the additional-review button and keep all filtered reviews accessible in a horizontal list
+- [x] Remove jenis kerja sama, jumlah orang, and ide konsep fields from the collaboration form and format the copied DM neatly
 - [x] Match category image frames to the square artwork and verify mobile/desktop
 - [x] Bring the additional-review button closer and ensure clicking reveals the newly added Reels
 - [x] Give category and Reel image frames gently curved corners

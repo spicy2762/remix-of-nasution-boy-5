@@ -503,7 +503,7 @@
 .creator-slider::-webkit-scrollbar { display: none; }
 .creator-slide { flex-shrink: 0; scroll-snap-align: start; }
 @media (min-width: 64rem) {
-  .creator-slider { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
+  .creator-slider:not(.creator-review-slider) { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
 }
 
 /* "Yang saya review" living artwork: slow pan/zoom, float and light sweep */
