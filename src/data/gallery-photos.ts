@@ -84,18 +84,10 @@ import galleryPhoto42 from "@/assets/local/gallery/CvL-XxZRNNY-1.webp";
 import galleryThumb42 from "@/assets/local/gallery/CvL-XxZRNNY-1-small.webp";
 import galleryPhoto43 from "@/assets/local/gallery/CvGrL01xbve-1.webp";
 import galleryThumb43 from "@/assets/local/gallery/CvGrL01xbve-1-small.webp";
-import galleryPhoto44 from "@/assets/local/gallery/Cs71qzHRFMh-2.webp";
-import galleryThumb44 from "@/assets/local/gallery/Cs71qzHRFMh-2-small.webp";
-import galleryPhoto45 from "@/assets/local/gallery/Cs71qzHRFMh-7.webp";
-import galleryThumb45 from "@/assets/local/gallery/Cs71qzHRFMh-7-small.webp";
-import galleryPhoto46 from "@/assets/local/gallery/CYGirnDpcVL-1.webp";
-import galleryThumb46 from "@/assets/local/gallery/CYGirnDpcVL-1-small.webp";
-import galleryPhoto47 from "@/assets/local/gallery/CYGirnDpcVL-2.webp";
-import galleryThumb47 from "@/assets/local/gallery/CYGirnDpcVL-2-small.webp";
-import galleryPhoto48 from "@/assets/local/gallery/BnPeFB8Bn2A-1.webp";
-import galleryThumb48 from "@/assets/local/gallery/BnPeFB8Bn2A-1-small.webp";
-import galleryPhoto49 from "@/assets/local/gallery/BnNnVrThmxz-1.webp";
-import galleryThumb49 from "@/assets/local/gallery/BnNnVrThmxz-1-small.webp";
+import galleryPhoto44 from "@/assets/local/gallery/CYGirnDpcVL-1.webp";
+import galleryThumb44 from "@/assets/local/gallery/CYGirnDpcVL-1-small.webp";
+import galleryPhoto45 from "@/assets/local/gallery/CYGirnDpcVL-2.webp";
+import galleryThumb45 from "@/assets/local/gallery/CYGirnDpcVL-2-small.webp";
 
 export type GalleryPhoto = { src: string; thumb: string; width: number; height: number };
 export type GalleryPost = { code: string; url: string; title: string; caption: string; photos: GalleryPhoto[] };
@@ -329,41 +321,13 @@ export const GALLERY_POSTS: GalleryPost[] = [
     ],
   },
   {
-    code: "Cs71qzHRFMh",
-    url: "https://www.instagram.com/p/Cs71qzHRFMh/",
-    title: "Tempat wisata dengan nuansa islami di @cicalengkadreamland",
-    caption: "Tempat wisata dengan nuansa islami di @cicalengkadreamland \n\n#visitbandung #wisatabandung #cicalengka #wisatacicalengka #explorebandung #wonderfulindonesia #tempatwisatabandung #jalanjalan #liburan #holiday #wisataislami #bandunghits #bandungbanget #bandungjuara #bandungtrip",
-    photos: [
-      { src: galleryPhoto44, thumb: galleryThumb44, width: 513, height: 640 },
-      { src: galleryPhoto45, thumb: galleryThumb45, width: 513, height: 640 },
-    ],
-  },
-  {
     code: "CYGirnDpcVL",
     url: "https://www.instagram.com/p/CYGirnDpcVL/",
     title: "Music is a piece of art that goes in the ears straight to the heart.…",
     caption: "Music is a piece of art that goes in the ears straight to the heart.\n\n📍@rse_studio",
     photos: [
-      { src: galleryPhoto46, thumb: galleryThumb46, width: 512, height: 640 },
-      { src: galleryPhoto47, thumb: galleryThumb47, width: 512, height: 640 },
-    ],
-  },
-  {
-    code: "BnPeFB8Bn2A",
-    url: "https://www.instagram.com/p/BnPeFB8Bn2A/",
-    title: "Momen Nasution Boy",
-    caption: "",
-    photos: [
-      { src: galleryPhoto48, thumb: galleryThumb48, width: 640, height: 427 },
-    ],
-  },
-  {
-    code: "BnNnVrThmxz",
-    url: "https://www.instagram.com/p/BnNnVrThmxz/",
-    title: "📷 @yogabx",
-    caption: "📷 @yogabx\n\n#institutpertanianbogor\n#graduation\n#kebunrayabogor\n#bogor\n#moment\n#family",
-    photos: [
-      { src: galleryPhoto49, thumb: galleryThumb49, width: 640, height: 427 },
+      { src: galleryPhoto44, thumb: galleryThumb44, width: 512, height: 640 },
+      { src: galleryPhoto45, thumb: galleryThumb45, width: 512, height: 640 },
     ],
   },
 ];
