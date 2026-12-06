@@ -11,6 +11,7 @@ import logoNb from "@/assets/local/logo-nb.webp";
 import { REVIEW_REELS } from "@/data/review-reels";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { ReelSuggestForm } from "@/components/reel-suggest-form";
+import { PhotoGallery } from "@/components/photo-gallery";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 
@@ -197,6 +198,9 @@ function Index() {
             <a href="#review" className="creator-nav-link hidden text-sm sm:block">
               Review
             </a>
+            <a href="#galeri" className="creator-nav-link hidden text-sm sm:block">
+              Galeri
+            </a>
             <a href="#kolaborasi" className="creator-nav-link hidden text-sm sm:block">
               Kolaborasi
             </a>
@@ -363,6 +367,8 @@ function Index() {
             )}
           </div>
         </section>
+
+        <PhotoGallery />
 
         <section
           id="saran-kategori"
