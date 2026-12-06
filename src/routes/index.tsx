@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, Check, MapPin } from "lucide-react";
 
-import heroIllustration from "@/assets/local/illustration-creator.webp";
+import heroVideo from "@/assets/local/hero-mie-tumpah.mp4";
+import heroPoster from "@/assets/local/hero-mie-tumpah-poster.webp";
 import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
 import penginapanIllustration from "@/assets/local/illustration-penginapan.webp";
 import umkmIllustration from "@/assets/local/illustration-umkm.webp";
@@ -151,6 +152,11 @@ function Index() {
     main.querySelectorAll(".creator-section-heading, .creator-reveal").forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    // Autoplay is skipped for visitors who ask for reduced motion; the poster stays.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) heroVideoRef.current?.pause();
+  }, []);
   const [activeBenefit, setActiveBenefit] = useState(0);
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
@@ -164,14 +170,19 @@ function Index() {
   return (
     <div className="creator-site bg-background text-foreground">
       <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <img
-          src={heroIllustration}
-          alt="Ilustrasi kreator muda membawa kamera di kebun teh Jawa Barat"
-          width={1600}
-          height={900}
-          decoding="async"
-          className="creator-hero-image creator-hero-drift absolute inset-0 -z-20 h-full w-full object-cover"
-          fetchPriority="high"
+        <video
+          ref={heroVideoRef}
+          src={heroVideo}
+          poster={heroPoster}
+          width={1280}
+          height={720}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Video semangkuk mie kuning yang tumpah melayang keluar dari mangkuk"
+          className="creator-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
         />
         <div className="creator-hero-overlay absolute inset-0 -z-10" />
         <div className="creator-hero-light pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />

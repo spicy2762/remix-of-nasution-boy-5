@@ -34,3 +34,4 @@ use the editor.
 - Vercel builds select Nitro's `vercel` preset through Vercel's `VERCEL` environment variable; keep the default Lovable build target unchanged outside Vercel.
 - Photo gallery metadata lives in `src/data/gallery-photos.ts` and holds only photos that feature the creator himself (no place or food shots); keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
 - Gallery frames take each photo's own aspect ratio at a shared row height instead of one fixed frame shape, so photos are neither cropped nor letterboxed.
+- Homepage hero is a local, muted, looping MP4 (`src/assets/local/hero-mie-tumpah.mp4`) with a WebP poster; it pauses under reduced motion and stays bundled for portable hosting.

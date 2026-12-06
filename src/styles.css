@@ -471,6 +471,16 @@
     object-position: center;
   }
 
+  .creator-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--ink) 96%, transparent) 0%,
+      color-mix(in oklab, var(--ink) 86%, transparent) 42%,
+      color-mix(in oklab, var(--ink) 35%, transparent) 64%,
+      transparent 82%
+    );
+  }
+
   .creator-hero-content {
     padding-top: 72px;
     padding-bottom: 72px;
