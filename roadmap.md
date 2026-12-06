@@ -1,7 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
-- [ ] Import public Instagram photo posts and album images as local WebP media
-- [ ] Add a compact photo gallery with enlarged album viewing and verify phone/desktop
+- [x] Import public Instagram photo posts and album images as local WebP media
+- [x] Add a compact photo gallery with enlarged album viewing and verify phone/desktop
 
 - [x] Optimize local media with responsive WebP sizes, lazy loading, async decoding, and stable image dimensions
 
