@@ -530,7 +530,7 @@ function Index() {
               </p>
             </div>
 
-            <ul className="creator-slider mt-7 lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-4">
+            <ul className="creator-slider mt-7 lg:mt-9 lg:grid lg:grid-cols-4 lg:gap-4">
               {COLLAB_FORMATS.map((item) => (
                 <li key={item.title} className="creator-slide creator-collab-tile basis-[70%] rounded-xl p-4 sm:basis-[40%] sm:p-5 lg:basis-auto">
                   <h3 className="text-lg leading-snug sm:text-2xl">{item.title}</h3>
@@ -540,8 +540,18 @@ function Index() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
 
-            <div className="mt-7 md:hidden">
+        <section className="bg-secondary/60" aria-labelledby="benefit-title">
+          <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8 lg:py-12">
+            <p className="text-xs font-semibold uppercase text-primary">Keunggulan kerja sama</p>
+            <h2 id="benefit-title" className="creator-section-heading mt-2 text-xl leading-tight sm:text-2xl">
+              Yang kamu dapat{" "}
+              <span className="italic text-primary">saat kerja sama.</span>
+            </h2>
+
+            <div className="mt-5 md:hidden">
               <div role="tablist" aria-label="Keunggulan kerja sama" className="flex flex-wrap gap-2">
                 {COLLAB_BENEFITS.map((item, idx) => (
                   <button
@@ -550,7 +560,7 @@ function Index() {
                     role="tab"
                     aria-selected={activeBenefit === idx}
                     onClick={() => setActiveBenefit(idx)}
-                    className="creator-collab-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
+                    className="creator-benefit-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
                   >
                     <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {item.title}
@@ -561,29 +571,33 @@ function Index() {
                 <div
                   key={selectedBenefit.title}
                   role="tabpanel"
-                  className="creator-collab-panel mt-3 rounded-xl p-4"
+                  className="creator-benefit-panel mt-3 rounded-xl p-4"
                 >
-                  <p className="text-sm font-semibold text-bronze">{selectedBenefit.title}</p>
-                  <p className="mt-1.5 text-xs leading-6 opacity-85">{selectedBenefit.description}</p>
+                  <p className="text-sm font-semibold text-primary">{selectedBenefit.title}</p>
+                  <p className="mt-1.5 text-xs leading-6 text-muted-foreground">{selectedBenefit.description}</p>
                 </div>
               )}
             </div>
 
-            <ul className="mt-8 hidden gap-4 md:grid md:grid-cols-3">
+            <ul className="mt-6 hidden gap-3 md:grid md:grid-cols-3">
               {COLLAB_BENEFITS.map((item) => (
-                <li key={item.title} className="creator-collab-tile flex gap-3 rounded-xl p-5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
+                <li key={item.title} className="creator-benefit-card flex gap-3 rounded-xl p-4">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
                     <p className="text-sm font-semibold">{item.title}</p>
-                    <p className="mt-1.5 text-xs leading-6 opacity-70">{item.description}</p>
+                    <p className="mt-1.5 text-xs leading-6 text-muted-foreground">{item.description}</p>
                   </div>
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
 
-            <div className="mt-8 grid gap-6 border-t border-ink-foreground/15 pt-6 sm:mt-10 sm:pt-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+        <section className="bg-ink text-ink-foreground" aria-labelledby="collab-form-title">
+          <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
               <div>
-                <p className="font-display text-2xl italic sm:text-3xl">Mulai dari ngobrol dulu.</p>
+                <p id="collab-form-title" className="font-display text-2xl italic sm:text-3xl">Mulai dari ngobrol dulu.</p>
                 <p className="mt-3 max-w-sm text-sm leading-6 opacity-70">
                   Isi formulirnya, teksnya otomatis tersalin, lalu DM Instagram @nasutionboy
                   terbuka. Tinggal tempel dan kirim.
