@@ -12,6 +12,7 @@ import reelCallumProdukCover from "@/assets/reel-produk-callum-3second.webp.asse
 import reelHotelCover from "@/assets/reel-hotel-nimo.webp.asset.json";
 import reelKulinerCover from "@/assets/reel-kuliner-sasakala.webp.asset.json";
 import reelNgopiCover from "@/assets/reel-kuliner-ngopi-garut.webp.asset.json";
+import reelPijatanCover from "@/assets/reel-lifestyle-pijatan-garut.webp.asset.json";
 import reelTionCover from "@/assets/reel-kuliner-tion.webp.asset.json";
 import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
 import { CollabRequestForm } from "@/components/collab-request-form";
@@ -45,6 +46,14 @@ const REVIEW_REELS = [
     description: "Cuaca dingin gini enaknya ngopi di kafe favorit Garut.",
     url: "https://www.instagram.com/reel/C53DIg-xg5H/",
     cover: reelNgopiCover.url,
+  },
+  {
+    title: "Pijatan di GGS Beauty",
+    category: "Lifestyle",
+    wilayah: "Garut",
+    description: "Pijatan enak dan rileks di GGS Beauty & Hair, Garut.",
+    url: "https://www.instagram.com/reel/DgKcDs9vDmf/",
+    cover: reelPijatanCover.url,
   },
   {
     title: "Nimo Resort, Pangalengan",
