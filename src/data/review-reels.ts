@@ -897,7 +897,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Obrolan Indoor & Outdoor",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Obrolan santai soal indoor dan outdoor yang nggak beres-beres.",
     url: "https://www.instagram.com/reel/DfKS_aDPFq7/",
     cover: reelCover5,
@@ -1087,7 +1087,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Masakan sunda + BonCabe = Sederhana, tapi rasanya hotel bintang 5",
     category: "Hotel & Penginapan",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "@officialboncabe",
     url: "https://www.instagram.com/reel/DSrYvLCj0g1/",
     cover: reelCover24,
@@ -1137,7 +1137,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Sedikit cerita real nonton film @filmpangku . Gak nyangka bakal…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Sedikit cerita real nonton film @filmpangku . Gak nyangka bakal ikutan mewek, sebagus itu filmnya",
     url: "https://www.instagram.com/reel/DQ0v__bD2ID/",
     cover: reelCover29,
@@ -1567,7 +1567,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "️ Beli Creamer, Bisa Dapat Umroh?",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tadi niatnya cuma mau beli creamer titipan teman… Eh, malah fokus ke @richcreme.id ! Pas cek, ternyata ada promo seru: beli 1 produk, bisa ikut lucky dip!",
     url: "https://www.instagram.com/reel/DGkPcGJyGld/",
     cover: reelCover72,
@@ -1727,7 +1727,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Latihan kecil, sambil bawain lagu yang lagi sering diputar…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Latihan kecil, sambil bawain lagu yang lagi sering diputar @juicyluicyband",
     url: "https://www.instagram.com/reel/DEZVWN1y7JH/",
     cover: reelCover88,
@@ -1737,7 +1737,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Kadang yang jadul malah bikin kangen ya",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/DEXT4_YyuP8/",
     cover: reelCover89,
@@ -1947,7 +1947,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Oh ini makanan yang di HUJAT !!! Kalian tim yang ngehujat juga gak…",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Oh ini makanan yang di HUJAT !!! Kalian tim yang ngehujat juga gak ??",
     url: "https://www.instagram.com/reel/DBvjDApu4w_/",
     cover: reelCover110,
@@ -2087,7 +2087,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Harus diet ini mah *BTS outfit of the day",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C-7pDqOvgtI/",
     cover: reelCover124,
@@ -2127,7 +2127,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Cewe cewe wajib punya sih ini sandal dari @mondis.leather dan lagi…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Cewe cewe wajib punya sih ini sandal dari @mondis.leather dan lagi sale hari ini promo 8.8",
     url: "https://www.instagram.com/reel/C-ZkS0pRGwT/",
     cover: reelCover128,
@@ -2157,7 +2157,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Apa aku hurus mundur mbak @yurayunita",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C-NA00QRLkc/",
     cover: reelCover131,
@@ -2167,7 +2167,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Mereka gagal nih ikutan challenge dari aku buat makan mie. Kalau…",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Mereka gagal nih ikutan challenge dari aku buat makan mie. Kalau video ini lewat beranda kalian boleh banget ikutan challenge ini.",
     url: "https://www.instagram.com/reel/C-H0Jp0pumC/",
     cover: reelCover132,
@@ -2207,7 +2207,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Keep your head up, shoulders back, and conquer the world with…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Keep your head up, shoulders back, and conquer the world with confidence.",
     url: "https://www.instagram.com/reel/C9wWznLpJmc/",
     cover: reelCover136,
@@ -2217,7 +2217,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Postingan video tentang diri sendiri itu seru banget! Yuk, tunjukkan…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Postingan video tentang diri sendiri itu seru banget! Yuk, tunjukkan siapa kamu sebenarnya! Jadikan setiap detik berharga dan inspirasi untuk orang lain! ️",
     url: "https://www.instagram.com/reel/C9uNwxkPtaO/",
     cover: reelCover137,
@@ -2267,7 +2267,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Brand lokal sandal kulit yang wajib kalian punya",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C9Ok0wmJudp/",
     cover: reelCover142,
@@ -2287,7 +2287,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Pagi yang cerah :)",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C8_OQnHxuop/",
     cover: reelCover144,
@@ -2297,7 +2297,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Seru juga dilihatin orang-orang",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C88qS6cRKva/",
     cover: reelCover145,
@@ -2327,7 +2327,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "[SAVE] Inspirasi OOTD saat mau kencan pertama, budget anak kosan",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C8enoRtvBaT/",
     cover: reelCover148,
@@ -2347,7 +2347,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Gerak bebas",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C8OPkYvRmJv/",
     cover: reelCover150,
@@ -2377,7 +2377,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Inspirasi jadi starboy nih !",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C7wCIMYxOAN/",
     cover: reelCover153,
@@ -2527,7 +2527,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Trust the process ! Raih impian kalian dan jangan dengerin omongan…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Trust the process ! Raih impian kalian dan jangan dengerin omongan orang. Kuncinya bodo amat dan pede ️",
     url: "https://www.instagram.com/reel/C6yI6woxYFH/",
     cover: reelCover168,
@@ -2557,7 +2557,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Ada yang sama ?",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: ".",
     url: "https://www.instagram.com/reel/C6vIoo9RAIS/",
     cover: reelCover171,
@@ -2567,7 +2567,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Kamu punya mantan ?",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Apa yang pengen kamu sampein ke dia ?",
     url: "https://www.instagram.com/reel/C6snTawxWBQ/",
     cover: reelCover172,
@@ -2627,7 +2627,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Apa harapan terbesar kalian di bulan Mei ini ? Yuk mulai kembali…",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Apa harapan terbesar kalian di bulan Mei ini ? Yuk mulai kembali perjalanan menuju cita-cita",
     url: "https://www.instagram.com/reel/C6ferLhxyHD/",
     cover: reelCover178,
@@ -2637,7 +2637,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Kalau ada keranjang kuningnya boleh kasih tau ya sudah segala doa…",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Kalau ada keranjang kuningnya boleh kasih tau ya sudah segala doa dilakukan tapi gak ketemu-ketemu",
     url: "https://www.instagram.com/reel/C6dtl69x8m0/",
     cover: reelCover179,
@@ -2787,7 +2787,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Harapan yang besar untuk tahun ini ‍‍‍",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/C5acpBkRinR/",
     cover: reelCover194,
@@ -2807,7 +2807,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Rekomendasi Outfit Of The Day Lebaran dari aku nih.",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Yogyakarta",
     description: "Lebaran tahun ini aku percayain outfitnya bareng @coopdesignid",
     url: "https://www.instagram.com/reel/C5SZmKPRow4/",
     cover: reelCover196,
@@ -3377,7 +3377,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Dibalik ini semua, ada perjuangan yang luar biasa",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/CyTc3QJRsOk/",
     cover: reelCover253,
@@ -3597,7 +3597,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Emang boleh sedatar itu ?",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Bandung",
     description: "Disponsori oleh @noahsparkofficial",
     url: "https://www.instagram.com/reel/Cwt8a9lRyxt/",
     cover: reelCover275,
@@ -3977,7 +3977,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "@starbucksindonesia Promo Buy 1 Get 1",
     category: "Kuliner & Kafe",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Ajak sahabat kalian kesini untuk nongkrong sambil ngopi. Soal rasa kopi jangan ditanya ya. Gak diragukan",
     url: "https://www.instagram.com/reel/Ct0Ux4WNTFD/",
     cover: reelCover313,
@@ -4427,7 +4427,7 @@ export const REVIEW_REELS: ReviewReel[] = [
   {
     title: "Alone’",
     category: "Lifestyle",
-    wilayah: "Jawa Barat",
+    wilayah: "Garut",
     description: "Tonton cerita dan review selengkapnya di Instagram Nasution Boy.",
     url: "https://www.instagram.com/reel/CsJRTqYJoYK/",
     cover: reelCover358,
