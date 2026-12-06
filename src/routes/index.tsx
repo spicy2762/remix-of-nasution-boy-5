@@ -1,13 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check, MapPin, Play, Send } from "lucide-react";
 
-import heroIllustration from "@/assets/illustration-creator.asset.json";
-import kulinerIllustration from "@/assets/illustration-kuliner.asset.json";
-import penginapanIllustration from "@/assets/illustration-penginapan.asset.json";
-import umkmIllustration from "@/assets/illustration-umkm.asset.json";
-import wisataIllustration from "@/assets/illustration-wisata.asset.json";
-import logoNb from "@/assets/logo-nb.asset.json";
-import reelCallumCover from "@/assets/reel-callum-cover.asset.json";
+import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
+import kulinerIllustration from "@/assets/illustration-kuliner.webp.asset.json";
+import penginapanIllustration from "@/assets/illustration-penginapan.webp.asset.json";
+import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
+import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
+import logoNb from "@/assets/logo-nb.webp.asset.json";
+import reelCallumCover from "@/assets/reel-callum-cover.webp.asset.json";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 
@@ -73,7 +73,7 @@ const COLLAB_FORMATS = [
   },
   {
     title: "Kunjungan langsung",
-    description: "Datang ke lokasi kamu di seluruh Jawa Barat.",
+    description: "Datang ke lokasi kamu di seluruh Jawa Barat, jumlah orang bisa request.",
   },
 ];
 
@@ -103,8 +103,9 @@ const COLLAB_BENEFITS = [
       "Adegan wajib, produk, dan pesan utama dari brief dicek satu per satu sebelum dikirim.",
   },
   {
-    title: "Datang ke lokasi",
-    description: "Liputan langsung ke store, kafe, atau tempat wisata di seluruh Jawa Barat.",
+    title: "Jumlah orang bisa request",
+    description:
+      "Mau datang sendiri, berdua, atau rame-rame ke lokasi? Banyaknya orang yang ikut syuting bisa disesuaikan dengan kebutuhan brand.",
   },
 ];
 
@@ -221,7 +222,7 @@ function Index() {
         <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-16 lg:px-8 lg:py-24" aria-labelledby="review-title">
           <div className="grid gap-5 md:grid-cols-2 md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase text-primary">01 / Yang saya review</p>
+              <p className="text-xs font-semibold uppercase text-primary">Yang saya review</p>
               <h2 id="review-title" className="mt-3 text-4xl leading-tight sm:text-5xl">
                 Dicoba langsung.
                 <br />
@@ -235,7 +236,7 @@ function Index() {
           </div>
 
           <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
-            {REVIEW_CATEGORIES.map((item, idx) => (
+            {REVIEW_CATEGORIES.map((item) => (
               <article key={item.title} className="group min-w-0">
                 <div className="creator-artwork relative aspect-square">
                   <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
@@ -246,9 +247,6 @@ function Index() {
                       className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                     />
                   </div>
-                  <span className="creator-artwork-number absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-background bg-ink text-xs font-semibold text-ink-foreground">
-                    0{idx + 1}
-                  </span>
                 </div>
                 <h3 className="mt-4 text-2xl leading-tight">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
@@ -260,7 +258,7 @@ function Index() {
         <section className="border-y border-border bg-secondary/40" aria-labelledby="work-title">
           <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:px-8">
             <div>
-              <p className="text-xs font-semibold uppercase text-primary">02 / Cerita kolaborasi</p>
+              <p className="text-xs font-semibold uppercase text-primary">Cerita kolaborasi</p>
               <h2 id="work-title" className="mt-3 text-4xl leading-tight sm:text-5xl">
                 Cerita produk,
                 <br />
@@ -305,7 +303,7 @@ function Index() {
 
         <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[1fr_1.3fr] lg:px-8 lg:py-20" aria-labelledby="area-title">
           <div>
-            <p className="text-xs font-semibold uppercase text-primary">03 / Wilayah liputan</p>
+            <p className="text-xs font-semibold uppercase text-primary">Wilayah liputan</p>
             <h2 id="area-title" className="mt-3 text-4xl sm:text-5xl">
               Ke mana pun
               <br />
@@ -317,11 +315,8 @@ function Index() {
           </div>
 
           <ul className="grid grid-cols-2 self-start border-t border-border sm:grid-cols-3">
-            {COVERAGE_CITIES.map((city, idx) => (
-              <li key={city} className="flex items-center gap-3 border-b border-border py-4">
-                <span className="text-[10px] tabular-nums text-primary">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
+            {COVERAGE_CITIES.map((city) => (
+              <li key={city} className="flex items-center border-b border-border py-4">
                 <span className="text-sm font-medium">{city}</span>
               </li>
             ))}
@@ -330,7 +325,7 @@ function Index() {
 
         <section id="kolaborasi" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-title">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
-            <p className="text-xs font-semibold uppercase text-bronze">04 / Kerja sama brand</p>
+            <p className="text-xs font-semibold uppercase text-bronze">Kerja sama brand</p>
             <div className="mt-4 grid gap-5 md:grid-cols-2 md:items-end">
               <h2 id="collab-title" className="text-4xl leading-tight sm:text-5xl">
                 Usaha kamu,
@@ -344,10 +339,9 @@ function Index() {
             </div>
 
             <ul className="mt-10 grid gap-6 border-y border-ink-foreground/20 py-8 sm:grid-cols-2 lg:grid-cols-4">
-              {COLLAB_FORMATS.map((item, idx) => (
+              {COLLAB_FORMATS.map((item) => (
                 <li key={item.title}>
-                  <span className="text-xs tabular-nums text-bronze">0{idx + 1}</span>
-                  <h3 className="mt-3 text-2xl">{item.title}</h3>
+                  <h3 className="text-2xl">{item.title}</h3>
                   <p className="mt-2 text-xs leading-6 opacity-70">{item.description}</p>
                 </li>
               ))}

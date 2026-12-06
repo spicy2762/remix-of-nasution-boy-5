@@ -2,11 +2,11 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
 
 import pdfAsset from "@/assets/arahan-shooting-callum.asset.json";
-import page1 from "@/assets/callum-page-1.asset.json";
-import page2 from "@/assets/callum-page-2.asset.json";
-import page3 from "@/assets/callum-page-3.asset.json";
-import page4 from "@/assets/callum-page-4.asset.json";
-import page5 from "@/assets/callum-page-5.asset.json";
+import page1 from "@/assets/callum-page-1.webp.asset.json";
+import page2 from "@/assets/callum-page-2.webp.asset.json";
+import page3 from "@/assets/callum-page-3.webp.asset.json";
+import page4 from "@/assets/callum-page-4.webp.asset.json";
+import page5 from "@/assets/callum-page-5.webp.asset.json";
 
 const STORYLINE_PAGES = [page1.url, page2.url, page3.url, page4.url, page5.url];
 const PDF_FILENAME = "Arahan_Shooting_Callum_Nasution_Boy.pdf";

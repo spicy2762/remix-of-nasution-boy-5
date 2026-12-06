@@ -262,10 +262,6 @@
   border-radius: 12%;
 }
 
-.creator-artwork-number {
-  transform: rotate(-8deg);
-}
-
 @media (width <= 767px) {
   .creator-hero-image {
     object-position: right center;

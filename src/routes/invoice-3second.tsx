@@ -13,8 +13,8 @@ import {
   Printer,
 } from "lucide-react";
 
-import logo from "@/assets/logo-nb.asset.json";
-import reelCover from "@/assets/reel-callum-cover.asset.json";
+import logo from "@/assets/logo-nb.webp.asset.json";
+import reelCover from "@/assets/reel-callum-cover.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { downloadInvoice } from "@/lib/invoice-export";
 

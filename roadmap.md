@@ -7,3 +7,7 @@
 - [x] Install `html-to-image` and `jspdf`, migrate Invoice 3Second page (`/invoice-3second`) and export logic
 - [x] Run tests (`vitest`) and verify all 3 routes (`/`, `/storyline-callum`, `/invoice-3second`) in browser
 - [x] Update ledger status to verified and commit changes
+- [x] Compress all 12 images to WebP, update pointers, and remove old unoptimized asset pointers
+- [x] Remove excessive decorative numbers across the homepage
+- [x] Add "Jumlah orang bisa request" (request how many people come along) to the brand collaboration section
+- [x] Verify build, tests, visual screenshots, and commit updates
