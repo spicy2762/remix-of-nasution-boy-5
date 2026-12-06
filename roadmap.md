@@ -57,4 +57,4 @@
 - [x] Fit the hero banner to the video's 16:9 shape; remove the "Cerita dari Jawa Barat" line
 - [x] Recolor the site to an elegant black and brown palette (per uploaded reference)
 - [x] Mention the 150+ team members who can help businesses in the Tentang section
-- [ ] Homepage feels full: waiting for the owner to choose how to split it (question asked)
+- [x] Split the homepage into app-like pages (Beranda, Review, Galeri, Kerja sama, Kurasi) with a mobile bottom tab bar

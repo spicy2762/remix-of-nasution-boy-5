@@ -760,3 +760,25 @@
   width: 17rem;
   padding-inline: 1.5rem 0.5rem;
 }
+
+/* App-like shell: fixed bottom tab bar on phones and tablets */
+.creator-app { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+.creator-tab-bar { padding-bottom: env(safe-area-inset-bottom); }
+.creator-tab { position: relative; transition: color 160ms ease; }
+.creator-tab-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--primary);
+  transform: translateX(-50%);
+}
+.creator-shortcut { transition: border-color 160ms ease, transform 160ms ease; }
+.creator-shortcut:hover { border-color: var(--primary); }
+.creator-shortcut:active { transform: scale(0.99); }
+@media (min-width: 48rem) {
+  .creator-app { padding-bottom: 0; }
+}
