@@ -1,5 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Keep Reel covers uncropped and make the "Yang saya review" images and typography more compact across screens
+
 - [x] Import six identifiable additional reviews directly from @nasutionboy's publicly accessible Reels, compress covers, and verify category/region filters (13 total); exclude the ambiguous indoor/outdoor outtake
 
 - [x] Re-upload all 14 active media assets (illustrations, logo, Reel cover, 5 storyline pages, PDF, favicon) to this project's CDN

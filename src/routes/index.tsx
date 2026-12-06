@@ -352,26 +352,26 @@ function Index() {
       </section>
 
       <main>
-        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-16 lg:px-8 lg:py-24" aria-labelledby="review-title">
-          <div className="grid gap-5 md:grid-cols-2 md:items-end">
+        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="review-title">
+          <div className="grid gap-4 md:grid-cols-2 md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase text-primary">Yang saya review</p>
-              <h2 id="review-title" className="mt-3 text-4xl leading-tight sm:text-5xl">
+              <h2 id="review-title" className="mt-2 text-2xl leading-tight sm:text-3xl">
                 Dicoba langsung.
                 <br />
                 <span className="italic text-primary">Diceritakan jujur.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-muted-foreground md:justify-self-end">
+            <p className="max-w-md text-sm leading-6 text-muted-foreground md:justify-self-end">
               Jalan, cobain, terus ceritain apa adanya. Dari warung pinggir jalan sampai villa di
               pegunungan, semua saya review biar kamu nggak salah pilih.
             </p>
           </div>
 
-          <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-6">
+          <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-4 lg:gap-6">
             {REVIEW_CATEGORIES.map((item, i) => (
               <article key={item.title} style={{ animationDelay: `${i * -2.5}s` }} className="group min-w-0">
-                <div className="creator-artwork creator-float relative aspect-square">
+                <div className="creator-artwork creator-float relative aspect-square w-28 max-w-full sm:w-36 lg:w-40">
                   <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
                     <img
                       src={item.image}
@@ -382,8 +382,8 @@ function Index() {
                     <span className="creator-shine pointer-events-none absolute inset-0" aria-hidden="true" />
                   </div>
                 </div>
-                <h3 className="mt-4 text-lg leading-tight sm:text-2xl">{item.title}</h3>
-                <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
+                <h3 className="mt-3 font-sans text-base font-semibold leading-6">{item.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
               </article>
             ))}
           </div>
@@ -432,14 +432,13 @@ function Index() {
                       src={reel.cover}
                       alt={`Sampul review ${reel.title}`}
                       loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105"
+                      className="h-full w-full object-contain object-center"
                     />
-                    <div className="creator-reel-overlay absolute inset-0" />
-                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-sm font-semibold text-ink-foreground">
-                      {reel.title} <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    </span>
                   </div>
-                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase text-primary">
+                  <h4 className="mt-3 flex items-start justify-between gap-2 text-sm font-semibold leading-5 text-foreground">
+                    {reel.title} <ArrowUpRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  </h4>
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold uppercase text-primary">
                     <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {reel.wilayah} · {reel.category}
                   </p>
