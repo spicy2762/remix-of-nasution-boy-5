@@ -1,0 +1,105 @@
+{
+  "source": "github",
+  "repository": "https://github.com/conveyperfume-droid/remix-of-remix-of-remix-of-remix-of-nasution-boy-reviews-4",
+  "preview_url": "https://lovable.dev/preview/mhKrOLUsLDWPSXjug7Wtp7tCUNJVgIcb",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start app (/, /storyline-callum, /invoice-3second)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "14 active Lovable CDN assets (illustrations, logo, Reel cover, 5 Callum storyline pages, Callum PDF, favicon)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "none detected (static content only)",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_providers",
+      "source": "External links to Instagram, TikTok, Instagram DM, and Google Fonts",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "none required (no custom domain or external webhooks in source)",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "Publish when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "Build check, Vitest unit tests, Playwright visual & route check",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None"
+    }
+  ]
+}

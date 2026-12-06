@@ -30,6 +30,9 @@
  */
 
 @theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-logo: "Baloo 2", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -51,6 +54,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-bronze: var(--bronze);
+  --color-bronze-foreground: var(--bronze-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -73,26 +80,31 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.25rem;
+  --background: oklch(96.2% 0.008 80);
+  --foreground: oklch(22% 0 0);
+  --card: oklch(98.5% 0.004 80);
+  --card-foreground: oklch(22% 0 0);
+  --popover: oklch(98.5% 0.004 80);
+  --popover-foreground: oklch(22% 0 0);
+  --primary: oklch(22% 0 0);
+  --primary-foreground: oklch(96.2% 0.008 80);
+  --secondary: oklch(92.5% 0.012 80);
+  --secondary-foreground: oklch(22% 0 0);
+  --muted: oklch(92.5% 0.012 80);
+  --muted-foreground: oklch(48% 0.012 70);
+  --accent: oklch(60% 0.065 70);
+  --accent-foreground: oklch(98.5% 0.004 80);
+  --bronze: oklch(60% 0.065 70);
+  --bronze-foreground: oklch(98.5% 0.004 80);
+  --ink: oklch(20% 0.004 70);
+  --ink-foreground: oklch(94% 0.01 80);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(86% 0.014 80);
+  --input: oklch(86% 0.014 80);
+  --ring: oklch(60% 0.065 70);
+  --shadow-soft: 0 20px 40px -24px oklch(20% 0.004 70 / 0.35);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -124,6 +136,10 @@
   --muted-foreground: oklch(0.704 0.04 256.788);
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
+  --bronze: oklch(60% 0.065 70);
+  --bronze-foreground: oklch(98.5% 0.004 80);
+  --ink: oklch(20% 0.004 70);
+  --ink-foreground: oklch(94% 0.01 80);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
@@ -145,6 +161,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -152,5 +172,154 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-logo {
+  font-family: "Baloo 2", "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+.creator-site {
+  --background: oklch(98.2% 0.002 150);
+  --foreground: oklch(25% 0.015 155);
+  --primary: oklch(41% 0.055 155);
+  --primary-foreground: oklch(98.2% 0.002 150);
+  --secondary: oklch(94% 0.012 150);
+  --muted: oklch(94% 0.012 150);
+  --muted-foreground: oklch(49% 0.015 155);
+  --border: oklch(87% 0.012 150);
+  --input: var(--border);
+  --ring: var(--primary);
+  --ink: oklch(24% 0.025 155);
+  --ink-foreground: oklch(98% 0.004 100);
+  --bronze: oklch(84% 0.105 85);
+  --bronze-foreground: oklch(25% 0.015 155);
+  --creator-overlay:
+    linear-gradient(90deg, oklch(17% 0.02 155 / 0.83), oklch(17% 0.02 155 / 0.35)),
+    linear-gradient(0deg, oklch(17% 0.02 155 / 0.7), transparent 45%);
+  --creator-photo-overlay: linear-gradient(0deg, oklch(15% 0.01 155 / 0.9), transparent 45%);
+  letter-spacing: 0;
+}
+
+.dark .creator-site {
+  --background: oklch(21% 0.015 155);
+  --foreground: oklch(96% 0.006 150);
+  --primary: oklch(76% 0.06 155);
+  --primary-foreground: oklch(21% 0.015 155);
+  --secondary: oklch(28% 0.018 155);
+  --muted: oklch(28% 0.018 155);
+  --muted-foreground: oklch(74% 0.012 155);
+  --border: oklch(38% 0.015 155);
+}
+
+.creator-site h1,
+.creator-site h2,
+.creator-site h3 {
+  letter-spacing: 0;
+}
+
+.creator-hero-overlay {
+  background: none;
+}
+
+.creator-reel-overlay {
+  background: var(--creator-photo-overlay);
+}
+
+.creator-artwork-frame {
+  border: 3px solid var(--background);
+  outline: 1px solid var(--border);
+}
+
+.creator-shape-1 {
+  border-radius: 50% 50% 12% 12%;
+}
+
+.creator-shape-2 {
+  border-radius: 14% 45%;
+}
+
+.creator-shape-3 {
+  border-radius: 45% 45% 45% 12%;
+}
+
+.creator-shape-4 {
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+  border-radius: 12%;
+}
+
+.creator-artwork-number {
+  transform: rotate(-8deg);
+}
+
+@media (width <= 767px) {
+  .creator-hero-image {
+    object-position: right center;
+    border-radius: 0 0 28% 12% / 0 0 16% 8%;
+    height: 250px;
+    top: 88px;
+  }
+
+  .creator-hero-overlay {
+    background: none;
+    height: 75px;
+    top: 265px;
+  }
+
+  .creator-hero-content {
+    padding-top: 248px;
+    padding-bottom: 32px;
+  }
+
+  .creator-hero-content h1 {
+    font-size: 48px;
+  }
+
+  .creator-hero-content > p {
+    margin-top: 16px;
+  }
+
+  .creator-hero-content > p:first-child {
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .creator-hero-content > div {
+    margin-top: 24px;
+  }
+}
+
+@media (width >= 768px) {
+  .creator-hero-image {
+    object-position: center;
+  }
+
+  .creator-hero-content {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .creator-hero-content > p,
+  .creator-hero-content > div {
+    max-width: 46%;
+  }
+
+  .creator-hero-content h1 {
+    max-width: 48%;
+    font-size: 72px;
   }
 }
