@@ -1,5 +1,11 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Refine the recommendation section with professional copy and no AI/example wording
+- [x] Tighten spacing between homepage sections across screens
+- [x] Refine the coverage area section into a compact, polished layout
+- [x] Preserve the original green and alternate tinted/green sections with light sections, rather than replacing the green
+- [x] Refine all section headings and add subtle entrance animations
+
 - [x] Keep Reel covers uncropped and make the "Yang saya review" images and typography more compact across screens
 
 - [x] Import six identifiable additional reviews directly from @nasutionboy's publicly accessible Reels, compress covers, and verify category/region filters (13 total); exclude the ambiguous indoor/outdoor outtake

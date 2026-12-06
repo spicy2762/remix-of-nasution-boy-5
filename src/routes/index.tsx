@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, MapPin } from "lucide-react";
 
 import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
@@ -255,6 +255,20 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('creator-heading-revealed');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.3 });
+    main.querySelectorAll('.creator-section-heading').forEach((heading) => observer.observe(heading));
+    return () => observer.disconnect();
+  }, []);
   const [activeBenefit, setActiveBenefit] = useState(0);
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
@@ -351,12 +365,12 @@ function Index() {
         </div>
       </section>
 
-      <main>
-        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="review-title">
+      <main ref={mainRef}>
+        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-8 lg:px-8 lg:py-10" aria-labelledby="review-title">
           <div className="grid gap-4 md:grid-cols-2 md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase text-primary">Yang saya review</p>
-              <h2 id="review-title" className="mt-2 text-2xl leading-tight sm:text-3xl">
+              <h2 id="review-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
                 Dicoba langsung.
                 <br />
                 <span className="italic text-primary">Diceritakan jujur.</span>
@@ -388,12 +402,12 @@ function Index() {
             ))}
           </div>
 
-          <div className="mt-12 border-t border-border pt-10">
+          <div className="mt-8 border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase text-primary">Review terbaru</p>
-            <h3 className="mt-2 text-3xl leading-tight sm:text-4xl">
-              Lihat langsung
+            <h3 className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+              Cerita terbaru,
               <br />
-              <span className="italic text-primary">reviewnya.</span>
+              <span className="italic text-primary">langsung dari lokasi.</span>
             </h3>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -456,54 +470,59 @@ function Index() {
 
         <section
           id="saran-kategori"
-          className="mx-auto max-w-3xl scroll-mt-6 px-6 py-16 lg:px-8 lg:py-20"
+          className="scroll-mt-6 border-y border-border bg-secondary"
           aria-labelledby="saran-title"
         >
-          <p className="text-xs font-semibold uppercase text-primary">Bantu nyariin</p>
-          <h2 id="saran-title" className="mt-3 text-4xl sm:text-5xl">
-            Saran kategori
-            <br />
-            <span className="italic text-primary">& wilayah Reel.</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
-            Tempel caption atau transkrip Reel, terus model AI akan nyaranin kategori dan wilayah
-            yang paling cocok — biar tinggal dipakai buat ngisi filter review.
-          </p>
-          <div className="mt-8">
+          <div className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:px-8 lg:py-10">
+            <div>
+              <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-primary">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-xs font-semibold uppercase text-primary">Kurasi konten</p>
+              <h2 id="saran-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+                Kategori & wilayah
+                <br />
+                <span className="italic text-primary">yang tepat.</span>
+              </h2>
+              <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+                Setiap cerita memiliki tempat dan karakter tersendiri.
+              </p>
+            </div>
             <ReelSuggestForm />
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[1fr_1.3fr] lg:px-8 lg:py-20" aria-labelledby="area-title">
+        <section className="mx-auto grid max-w-6xl gap-6 px-6 py-8 md:grid-cols-[1fr_1.5fr] md:items-center lg:gap-12 lg:px-8 lg:py-10" aria-labelledby="area-title">
           <div>
-            <p className="text-xs font-semibold uppercase text-primary">Wilayah liputan</p>
-            <h2 id="area-title" className="mt-3 text-4xl sm:text-5xl">
-              Ke mana pun
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary"><MapPin className="h-4 w-4" aria-hidden="true" /> Wilayah liputan</p>
+            <h2 id="area-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+              Jawa Barat,
               <br />
-              <span className="italic text-primary">di Jawa Barat.</span>
+              <span className="italic text-primary">lebih dekat.</span>
             </h2>
-            <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
               Dari pusat kota sampai sudut yang belum banyak diceritakan.
             </p>
           </div>
 
-          <ul className="flex flex-wrap gap-2 self-start">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-1 sm:gap-x-5 lg:grid-cols-4" aria-label="Daerah liputan di Jawa Barat">
             {COVERAGE_CITIES.map((city) => (
-              <li key={city} className="rounded-full border border-border px-3.5 py-2">
-                <span className="text-sm font-medium">{city}</span>
+              <li key={city} className="flex min-w-0 items-center gap-2 border-b border-border py-3">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
+                <span className="min-w-0 break-words text-xs font-medium text-foreground sm:text-sm">{city}</span>
               </li>
             ))}
           </ul>
         </section>
 
         <section id="kolaborasi" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-title">
-          <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-6xl px-6 py-8 lg:px-8 lg:py-10">
             <p className="text-xs font-semibold uppercase text-bronze">Kerja sama brand</p>
             <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-end md:gap-5">
-              <h2 id="collab-title" className="text-3xl leading-tight sm:text-5xl">
-                Usaha kamu,
+              <h2 id="collab-title" className="creator-section-heading text-2xl leading-tight sm:text-3xl">
+                Brand Anda,
                 <br />
-                <span className="italic">cerita kita berikutnya.</span>
+                <span className="italic text-bronze">cerita berikutnya.</span>
               </h2>
               <p className="max-w-md text-sm leading-6 opacity-75 md:justify-self-end md:leading-7">
                 Yuk, bikin konten bareng. Saya datang, coba, lalu ceritakan bisnis kamu ke followers
