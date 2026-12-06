@@ -15,6 +15,12 @@ import reelNgopiCover from "@/assets/reel-kuliner-ngopi-garut.webp.asset.json";
 import reelPijatanCover from "@/assets/reel-lifestyle-pijatan-garut.webp.asset.json";
 import reelTionCover from "@/assets/reel-kuliner-tion.webp.asset.json";
 import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
+import reelNailArtCover from "@/assets/reel-nail-art-ggs-garut.webp.asset.json";
+import reelBarberCover from "@/assets/reel-barber-garut.webp.asset.json";
+import reelTreatmentCover from "@/assets/reel-treatment-ggs-garut.webp.asset.json";
+import reelJaztifyCover from "@/assets/reel-jaztify-tournament-garut.webp.asset.json";
+import reelChinPavilionCover from "@/assets/reel-chin-pavilion-garut.webp.asset.json";
+import reelDapoerNyundaCover from "@/assets/reel-dapoer-nyunda-garut.webp.asset.json";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
@@ -23,6 +29,54 @@ const IG_DM_URL = "https://ig.me/m/nasutionboy";
 const IG_PROFILE_URL = "https://www.instagram.com/nasutionboy";
 const TIKTOK_URL = "https://www.tiktok.com/@nasution.boy";
 const REVIEW_REELS = [
+  {
+    title: "Nail Art di GGS Beauty",
+    category: "Lifestyle",
+    wilayah: "Garut",
+    description: "Nail art untuk cowok juga, di GGS Beauty & Hair Garut.",
+    url: "https://www.instagram.com/reel/DgHVpFiPY-U/",
+    cover: reelNailArtCover.url,
+  },
+  {
+    title: "Barber & Rambut Keriting",
+    category: "Lifestyle",
+    wilayah: "Garut",
+    description: "Potongan rambut dengan teknik detail, mengikuti tekstur dan karakter rambut keriting.",
+    url: "https://www.instagram.com/reel/DgE6todPsAf/",
+    cover: reelBarberCover.url,
+  },
+  {
+    title: "Treatment di GGS Beauty",
+    category: "Lifestyle",
+    wilayah: "Garut",
+    description: "Waktu untuk rileks dan recharge dengan treatment di GGS Beauty & Hair Garut.",
+    url: "https://www.instagram.com/reel/Df_aNufvRcc/",
+    cover: reelTreatmentCover.url,
+  },
+  {
+    title: "Jaztify Mobile Legends Tournament",
+    category: "Event & Komunitas",
+    wilayah: "Garut",
+    description: "Keseruan turnamen Mobile Legends Jaztify, dari daftar di Beri Kopi sampai adu skill.",
+    url: "https://www.instagram.com/reel/DfEX_hOPGdA/",
+    cover: reelJaztifyCover.url,
+  },
+  {
+    title: "Chin Pavilion, Cahaya Villa",
+    category: "Kuliner & Kafe",
+    wilayah: "Garut",
+    description: "Chinese food halal dengan view Gunung Guntur, terbuka untuk umum di Hotel Cahaya Villa.",
+    url: "https://www.instagram.com/reel/Dd8ftpYvoWN/",
+    cover: reelChinPavilionCover.url,
+  },
+  {
+    title: "Dapoer Nyunda Garut",
+    category: "Kuliner & Kafe",
+    wilayah: "Garut",
+    description: "Ngaliwet Ngariung, Mincuk Ti Lembur, dan tumisan jadul untuk makan bareng di Garut.",
+    url: "https://www.instagram.com/reel/Dd0xMciPmzZ/",
+    cover: reelDapoerNyundaCover.url,
+  },
   {
     title: "Resto Sunda Sasakala",
     category: "Kuliner & Kafe",

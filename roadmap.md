@@ -1,5 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Import six identifiable additional reviews directly from @nasutionboy's publicly accessible Reels, compress covers, and verify category/region filters (13 total); exclude the ambiguous indoor/outdoor outtake
+
 - [x] Re-upload all 14 active media assets (illustrations, logo, Reel cover, 5 storyline pages, PDF, favicon) to this project's CDN
 - [x] Migrate design system tokens, fonts, and homepage (`/`)
 - [x] Migrate Storyline Callum page (`/storyline-callum`)
