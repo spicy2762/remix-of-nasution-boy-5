@@ -18,3 +18,6 @@
 - [x] Add Tempat Wisata example review reel (https://www.instagram.com/reel/DHspO7gSEUx/) to the review section
 - [x] Fix duplicated play button on reel covers (Instagram og:image already has one baked in)- [x] Show "Yang saya review" categories as a 2x2 grid instead of a slider
 - [x] Remove "Cerita kolaborasi" section from the homepage
+- [x] Add review reel "Kafe Vintage Garut" (https://www.instagram.com/reel/C5vPk95xBVy/) to the review section
+- [x] Add review reel "Ngopi di Kafe Garut" (https://www.instagram.com/reel/C53DIg-xg5H/) to the review section
+- [x] Add review reel "Sandal Callum 3Second" (https://www.instagram.com/reel/DgU1MpTvmaH/) to the review section

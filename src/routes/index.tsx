@@ -8,8 +8,11 @@ import penginapanIllustration from "@/assets/illustration-penginapan.webp.asset.
 import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
 import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
 import logoNb from "@/assets/logo-nb.webp.asset.json";
+import reelCallumProdukCover from "@/assets/reel-produk-callum-3second.webp.asset.json";
 import reelHotelCover from "@/assets/reel-hotel-nimo.webp.asset.json";
 import reelKulinerCover from "@/assets/reel-kuliner-sasakala.webp.asset.json";
+import reelNgopiCover from "@/assets/reel-kuliner-ngopi-garut.webp.asset.json";
+import reelTionCover from "@/assets/reel-kuliner-tion.webp.asset.json";
 import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
@@ -28,6 +31,22 @@ const REVIEW_REELS = [
     cover: reelKulinerCover.url,
   },
   {
+    title: "Kafe Vintage Garut",
+    category: "Kuliner & Kafe",
+    wilayah: "Garut",
+    description: "Nongkrong konsep vintage dengan nuansa jadul di Garut.",
+    url: "https://www.instagram.com/reel/C5vPk95xBVy/",
+    cover: reelTionCover.url,
+  },
+  {
+    title: "Ngopi di Kafe Garut",
+    category: "Kuliner & Kafe",
+    wilayah: "Garut",
+    description: "Cuaca dingin gini enaknya ngopi di kafe favorit Garut.",
+    url: "https://www.instagram.com/reel/C53DIg-xg5H/",
+    cover: reelNgopiCover.url,
+  },
+  {
     title: "Nimo Resort, Pangalengan",
     category: "Hotel & Penginapan",
     wilayah: "Bandung",
@@ -42,6 +61,14 @@ const REVIEW_REELS = [
     description: "Bianglala terbesar di Indonesia, ada di Pangalengan.",
     url: "https://www.instagram.com/reel/DHspO7gSEUx/",
     cover: reelWisataCover.url,
+  },
+  {
+    title: "Sandal Callum 3Second",
+    category: "Produk & UMKM",
+    wilayah: "Bandung",
+    description: "Callum Slip On Sandal: simple, modern, strap bisa disetel sesuai kaki.",
+    url: "https://www.instagram.com/reel/DgU1MpTvmaH/",
+    cover: reelCallumProdukCover.url,
   },
 ];
 
