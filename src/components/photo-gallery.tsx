@@ -20,14 +20,14 @@ export function PhotoGallery() {
           </div>
           <a href="https://www.instagram.com/nasutionboy/" target="_blank" rel="noreferrer" aria-label="Buka Instagram Nasution Boy" className="shrink-0 rounded-full border border-border p-3 text-primary transition-colors hover:bg-secondary"><ArrowUpRight className="h-5 w-5" aria-hidden="true" /></a>
         </div>
-        <div className="creator-slider creator-review-slider mt-6" role="region" aria-label="Galeri foto, geser untuk menjelajah" tabIndex={0}>
+        <div className="creator-slider creator-review-slider mt-6 items-start [--gallery-photo-height:18rem] sm:[--gallery-photo-height:20rem]" role="region" aria-label="Galeri foto, geser untuk menjelajah" tabIndex={0}>
           {GALLERY_POSTS.map((post) => {
             const cover = post.photos[0];
             if (!cover) return null;
             return (
-              <button key={post.code} type="button" aria-label={`Lihat foto: ${post.title}`} onClick={() => { setSelectedCode(post.code); setPhotoIndex(0); }} className="creator-slide group min-w-0 basis-[72%] cursor-pointer text-left sm:basis-[40%] lg:basis-[28%]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary">
-                  <img src={cover.thumb} srcSet={`${cover.thumb} 400w, ${cover.src} ${cover.width}w`} sizes="(min-width: 1024px) 320px, (min-width: 640px) 40vw, 72vw" width={cover.width} height={cover.height} alt={post.title} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.02]" />
+              <button key={post.code} type="button" aria-label={`Lihat foto: ${post.title}`} onClick={() => { setSelectedCode(post.code); setPhotoIndex(0); }} style={{ width: `min(calc(var(--gallery-photo-height) * ${cover.width} / ${cover.height}), 82vw)` }} className="creator-slide group min-w-0 cursor-pointer text-left">
+                <div style={{ aspectRatio: `${cover.width} / ${cover.height}` }} className="relative overflow-hidden rounded-2xl bg-secondary">
+                  <img src={cover.thumb} srcSet={`${cover.thumb} 400w, ${cover.src} ${cover.width}w`} sizes="(min-width: 640px) 320px, 82vw" width={cover.width} height={cover.height} alt={post.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]" />
                   {post.photos.length > 1 && <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1.5 text-xs font-medium text-foreground"><Images className="h-3.5 w-3.5" aria-hidden="true" /> Album foto</span>}
                 </div>
                 <h3 className="mt-3 line-clamp-2 font-sans text-sm font-semibold leading-5">{post.title}</h3>
@@ -40,7 +40,7 @@ export function PhotoGallery() {
         <DialogContent className="w-[calc(100%-2rem)] max-w-3xl rounded-2xl p-4 sm:p-6">
           <DialogTitle className="pr-8 text-base leading-6">{selected?.title}</DialogTitle>
           <DialogDescription className="sr-only">Foto dari postingan Instagram Nasution Boy. Gunakan tombol sebelumnya dan berikutnya untuk melihat isi album.</DialogDescription>
-          {photo && <img src={photo.src} width={photo.width} height={photo.height} alt={selected?.title ?? "Foto Nasution Boy"} decoding="async" className="max-h-[65svh] w-full rounded-xl bg-secondary object-contain" />}
+          {photo && <img src={photo.src} width={photo.width} height={photo.height} alt={selected?.title ?? "Foto Nasution Boy"} decoding="async" className="mx-auto h-auto max-h-[65svh] w-auto max-w-full rounded-xl" />}
           {selected && <div className="flex items-center justify-between gap-3">
             <a href={selected.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-primary">Lihat postingan <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             {selected.photos.length > 1 && <div className="flex items-center gap-3">

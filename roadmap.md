@@ -52,3 +52,4 @@
 - [x] Add in-app AI suggestion: paste reel caption/transcript, model suggests category + region + reason via AI Gateway
 - [x] Correct review regions: Depok entries become Yogyakarta, Sandal Callum becomes Garut
 - [x] Limit the photo gallery to photos that feature the creator himself (27 posts, 49 photos)
+- [x] Make each gallery frame follow its photo's shape (no empty bands, no cropping)

@@ -33,3 +33,4 @@ use the editor.
 - Homepage Reel metadata lives in `src/data/review-reels.ts`; keep review URLs deduplicated and covers committed as local WebP files so self-hosted deployments do not depend on Lovable's CDN.
 - Vercel builds select Nitro's `vercel` preset through Vercel's `VERCEL` environment variable; keep the default Lovable build target unchanged outside Vercel.
 - Photo gallery metadata lives in `src/data/gallery-photos.ts` and holds only photos that feature the creator himself (no place or food shots); keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
+- Gallery frames take each photo's own aspect ratio at a shared row height instead of one fixed frame shape, so photos are neither cropped nor letterboxed.
