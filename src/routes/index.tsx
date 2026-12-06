@@ -366,7 +366,7 @@ function Index() {
       </section>
 
       <main ref={mainRef}>
-        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-8 lg:px-8 lg:py-10" aria-labelledby="review-title">
+        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-12 lg:px-8 lg:py-16" aria-labelledby="review-title">
           <div className="grid gap-4 md:grid-cols-2 md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase text-primary">Yang saya review</p>
@@ -473,7 +473,7 @@ function Index() {
           className="scroll-mt-6 border-y border-border bg-secondary"
           aria-labelledby="saran-title"
         >
-          <div className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:px-8 lg:py-10">
+          <div className="mx-auto grid max-w-6xl gap-6 px-6 py-12 lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:px-8 lg:py-16">
             <div>
               <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-primary">
                 <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -492,7 +492,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-6 px-6 py-8 md:grid-cols-[1fr_1.5fr] md:items-center lg:gap-12 lg:px-8 lg:py-10" aria-labelledby="area-title">
+        <section className="mx-auto grid max-w-6xl gap-6 px-6 py-12 md:grid-cols-[1fr_1.5fr] md:items-center lg:gap-12 lg:px-8 lg:py-16" aria-labelledby="area-title">
           <div>
             <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary"><MapPin className="h-4 w-4" aria-hidden="true" /> Wilayah liputan</p>
             <h2 id="area-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
@@ -516,7 +516,7 @@ function Index() {
         </section>
 
         <section id="kolaborasi" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-title">
-          <div className="mx-auto max-w-6xl px-6 py-8 lg:px-8 lg:py-10">
+          <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
             <p className="text-xs font-semibold uppercase text-bronze">Kerja sama brand</p>
             <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-end md:gap-5">
               <h2 id="collab-title" className="creator-section-heading text-2xl leading-tight sm:text-3xl">
