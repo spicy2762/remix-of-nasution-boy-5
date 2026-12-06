@@ -1,5 +1,6 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Import all 416 publicly accessible Reels (402 new), preserve existing reviews, compress covers to WebP, prevent duplicates, and verify incremental loading/filters/layout
 - [x] Import every additional publicly accessible Reel from @nasutionboy, deduplicate existing entries, compress covers to WebP, and verify filters/layout (14 total; Instagram exposes the latest 12 while logged out)
 
 - [x] Add polished, lightweight homepage motion: staged hero entrance, staggered scroll reveals, card interactions, and reduced-motion support

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Homepage heading entrance animations use one scoped IntersectionObserver with reduced-motion support; content remains visible without JavaScript for accessibility and SSR.
+- Homepage Reel metadata lives in `src/data/review-reels.ts`; keep review URLs deduplicated and covers referenced through CDN asset pointers so the collection stays maintainable and the repository lightweight.

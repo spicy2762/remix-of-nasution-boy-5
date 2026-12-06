@@ -8,20 +8,7 @@ import penginapanIllustration from "@/assets/illustration-penginapan.webp.asset.
 import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
 import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
 import logoNb from "@/assets/logo-nb.webp.asset.json";
-import reelCallumProdukCover from "@/assets/reel-produk-callum-3second.webp.asset.json";
-import reelHotelCover from "@/assets/reel-hotel-nimo.webp.asset.json";
-import reelKulinerCover from "@/assets/reel-kuliner-sasakala.webp.asset.json";
-import reelNgopiCover from "@/assets/reel-kuliner-ngopi-garut.webp.asset.json";
-import reelPijatanCover from "@/assets/reel-lifestyle-pijatan-garut.webp.asset.json";
-import reelTionCover from "@/assets/reel-kuliner-tion.webp.asset.json";
-import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
-import reelNailArtCover from "@/assets/reel-nail-art-ggs-garut.webp.asset.json";
-import reelBarberCover from "@/assets/reel-barber-garut.webp.asset.json";
-import reelTreatmentCover from "@/assets/reel-treatment-ggs-garut.webp.asset.json";
-import reelJaztifyCover from "@/assets/reel-jaztify-tournament-garut.webp.asset.json";
-import reelChinPavilionCover from "@/assets/reel-chin-pavilion-garut.webp.asset.json";
-import reelDapoerNyundaCover from "@/assets/reel-dapoer-nyunda-garut.webp.asset.json";
-import reelObrolanCover from "@/assets/reel-obrolan-indoor-outdoor.webp.asset.json";
+import { REVIEW_REELS } from "@/data/review-reels";
 import { CollabRequestForm } from "@/components/collab-request-form";
 import { ReelSuggestForm } from "@/components/reel-suggest-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
@@ -30,121 +17,6 @@ import { Button } from "@/components/ui/button";
 const IG_DM_URL = "https://ig.me/m/nasutionboy";
 const IG_PROFILE_URL = "https://www.instagram.com/nasutionboy";
 const TIKTOK_URL = "https://www.tiktok.com/@nasution.boy";
-const REVIEW_REELS = [
-  {
-    title: "Nail Art di GGS Beauty",
-    category: "Lifestyle",
-    wilayah: "Garut",
-    description: "Nail art untuk cowok juga, di GGS Beauty & Hair Garut.",
-    url: "https://www.instagram.com/reel/DgHVpFiPY-U/",
-    cover: reelNailArtCover.url,
-  },
-  {
-    title: "Barber & Rambut Keriting",
-    category: "Lifestyle",
-    wilayah: "Garut",
-    description: "Potongan rambut dengan teknik detail, mengikuti tekstur dan karakter rambut keriting.",
-    url: "https://www.instagram.com/reel/DgE6todPsAf/",
-    cover: reelBarberCover.url,
-  },
-  {
-    title: "Treatment di GGS Beauty",
-    category: "Lifestyle",
-    wilayah: "Garut",
-    description: "Waktu untuk rileks dan recharge dengan treatment di GGS Beauty & Hair Garut.",
-    url: "https://www.instagram.com/reel/Df_aNufvRcc/",
-    cover: reelTreatmentCover.url,
-  },
-  {
-    title: "Obrolan Indoor & Outdoor",
-    category: "Lifestyle",
-    wilayah: "Jawa Barat",
-    description: "Obrolan santai soal indoor dan outdoor yang nggak beres-beres.",
-    url: "https://www.instagram.com/reel/DfKS_aDPFq7/",
-    cover: reelObrolanCover.url,
-  },
-  {
-    title: "Jaztify Mobile Legends Tournament",
-    category: "Event & Komunitas",
-    wilayah: "Garut",
-    description: "Keseruan turnamen Mobile Legends Jaztify, dari daftar di Beri Kopi sampai adu skill.",
-    url: "https://www.instagram.com/reel/DfEX_hOPGdA/",
-    cover: reelJaztifyCover.url,
-  },
-  {
-    title: "Chin Pavilion, Cahaya Villa",
-    category: "Kuliner & Kafe",
-    wilayah: "Garut",
-    description: "Chinese food halal dengan view Gunung Guntur, terbuka untuk umum di Hotel Cahaya Villa.",
-    url: "https://www.instagram.com/reel/Dd8ftpYvoWN/",
-    cover: reelChinPavilionCover.url,
-  },
-  {
-    title: "Dapoer Nyunda Garut",
-    category: "Kuliner & Kafe",
-    wilayah: "Garut",
-    description: "Ngaliwet Ngariung, Mincuk Ti Lembur, dan tumisan jadul untuk makan bareng di Garut.",
-    url: "https://www.instagram.com/reel/Dd0xMciPmzZ/",
-    cover: reelDapoerNyundaCover.url,
-  },
-  {
-    title: "Resto Sunda Sasakala",
-    category: "Kuliner & Kafe",
-    wilayah: "Garut",
-    description: "Menu jadul, patin bambu bumbu lekoh, dan view adem di Kabupaten Garut.",
-    url: "https://www.instagram.com/reel/DJd0Yucyv4g/",
-    cover: reelKulinerCover.url,
-  },
-  {
-    title: "Kafe Vintage Garut",
-    category: "Kuliner & Kafe",
-    wilayah: "Garut",
-    description: "Nongkrong konsep vintage dengan nuansa jadul di Garut.",
-    url: "https://www.instagram.com/reel/C5vPk95xBVy/",
-    cover: reelTionCover.url,
-  },
-  {
-    title: "Ngopi di Kafe Garut",
-    category: "Kuliner & Kafe",
-    wilayah: "Garut",
-    description: "Cuaca dingin gini enaknya ngopi di kafe favorit Garut.",
-    url: "https://www.instagram.com/reel/C53DIg-xg5H/",
-    cover: reelNgopiCover.url,
-  },
-  {
-    title: "Pijatan di GGS Beauty",
-    category: "Lifestyle",
-    wilayah: "Garut",
-    description: "Pijatan enak dan rileks di GGS Beauty & Hair, Garut.",
-    url: "https://www.instagram.com/reel/DgKcDs9vDmf/",
-    cover: reelPijatanCover.url,
-  },
-  {
-    title: "Nimo Resort, Pangalengan",
-    category: "Hotel & Penginapan",
-    wilayah: "Bandung",
-    description: "Sehari staycation di Pangalengan: Nimo Tea, Nimo Highland, dan Nimo Eye.",
-    url: "https://www.instagram.com/reel/DJBUZp4y4qY/",
-    cover: reelHotelCover.url,
-  },
-  {
-    title: "Bianglala Nimo Highland",
-    category: "Tempat Wisata",
-    wilayah: "Bandung",
-    description: "Bianglala terbesar di Indonesia, ada di Pangalengan.",
-    url: "https://www.instagram.com/reel/DHspO7gSEUx/",
-    cover: reelWisataCover.url,
-  },
-  {
-    title: "Sandal Callum 3Second",
-    category: "Lifestyle",
-    wilayah: "Bandung",
-    description: "Callum Slip On Sandal: simple, modern, strap bisa disetel sesuai kaki.",
-    url: "https://www.instagram.com/reel/DgU1MpTvmaH/",
-    cover: reelCallumProdukCover.url,
-  },
-];
-
 const REVIEW_REGIONS = ["Semua", ...Array.from(new Set(REVIEW_REELS.map((reel) => reel.wilayah)))];
 const REVIEW_REEL_CATEGORIES = ["Semua", ...Array.from(new Set(REVIEW_REELS.map((reel) => reel.category)))];
 
@@ -286,11 +158,13 @@ function Index() {
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
   const [activeRegion, setActiveRegion] = useState("Semua");
   const [activeCategory, setActiveCategory] = useState("Semua");
+  const [visibleCount, setVisibleCount] = useState(12);
   const visibleReels = REVIEW_REELS.filter(
     (reel) =>
       (activeRegion === "Semua" || reel.wilayah === activeRegion) &&
       (activeCategory === "Semua" || reel.category === activeCategory),
   );
+  const displayedReels = visibleReels.slice(0, visibleCount);
 
   return (
     <div className="creator-site bg-background text-foreground">
@@ -432,7 +306,10 @@ function Index() {
               <select
                 aria-label="Saring review berdasarkan kategori"
                 value={activeCategory}
-                onChange={(event) => setActiveCategory(event.target.value)}
+                onChange={(event) => {
+                  setActiveCategory(event.target.value);
+                  setVisibleCount(12);
+                }}
                 className="creator-chip-select rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {REVIEW_REEL_CATEGORIES.map((category) => (
@@ -447,7 +324,10 @@ function Index() {
                     key={region}
                     type="button"
                     aria-pressed={activeRegion === region}
-                    onClick={() => setActiveRegion(region)}
+                    onClick={() => {
+                      setActiveRegion(region);
+                      setVisibleCount(12);
+                    }}
                     className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
                   >
                     {region}
@@ -457,7 +337,7 @@ function Index() {
             </div>
 
             <div key={`${activeCategory}-${activeRegion}`} className="creator-slider creator-filter-group mt-6 lg:grid lg:grid-cols-4 lg:gap-5">
-              {visibleReels.map((reel) => (
+              {displayedReels.map((reel) => (
                 <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-auto">
                   <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-sm bg-ink">
                     <img
@@ -478,6 +358,13 @@ function Index() {
                 </a>
               ))}
             </div>
+            {visibleCount < visibleReels.length && (
+              <div className="mt-7 flex justify-center">
+                <Button type="button" variant="outline" onClick={() => setVisibleCount((count) => count + 12)}>
+                  Lihat review lainnya <ArrowDown aria-hidden="true" />
+                </Button>
+              </div>
+            )}
             {visibleReels.length === 0 && (
               <p className="mt-6 py-6 text-sm text-muted-foreground">
                 Belum ada review untuk filter ini, coba pilih yang lain.
