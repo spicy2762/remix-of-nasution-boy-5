@@ -47,4 +47,4 @@
 - [x] Add review reel "Sandal Callum 3Second" (https://www.instagram.com/reel/DgU1MpTvmaH/) to the review section
 - [x] Split reviews by category (kuliner, penginapan, lifestyle, etc.); category filter as a compact dropdown, region as chips
 - [x] Add in-app AI suggestion: paste reel caption/transcript, model suggests category + region + reason via AI Gateway
-- [ ] Correct review regions: Depok entries become Yogyakarta, Sandal Callum becomes Garut
+- [x] Correct review regions: Depok entries become Yogyakarta, Sandal Callum becomes Garut
