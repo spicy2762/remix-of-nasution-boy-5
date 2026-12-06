@@ -262,6 +262,58 @@
   border-radius: 12%;
 }
 
+.creator-collab-tile {
+  background-color: color-mix(in oklab, var(--ink-foreground) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 12%, transparent);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.creator-collab-tile:hover {
+  border-color: color-mix(in oklab, var(--bronze) 55%, transparent);
+  background-color: color-mix(in oklab, var(--ink-foreground) 7%, transparent);
+  transform: translateY(-2px);
+}
+
+.creator-collab-pill {
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 18%, transparent);
+  background-color: color-mix(in oklab, var(--ink-foreground) 4%, transparent);
+  color: color-mix(in oklab, var(--ink-foreground) 80%, transparent);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.creator-collab-pill[aria-selected="true"] {
+  border-color: var(--bronze);
+  background-color: var(--bronze);
+  color: var(--bronze-foreground);
+}
+
+.creator-collab-panel {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--bronze) 12%, transparent),
+    color-mix(in oklab, var(--ink-foreground) 4%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--bronze) 32%, transparent);
+  animation: collabReveal 220ms ease-out;
+}
+
+@keyframes collabReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (width <= 767px) {
   .creator-hero-image {
     object-position: right center;

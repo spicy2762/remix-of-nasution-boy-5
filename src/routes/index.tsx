@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, MapPin, Play, Send } from "lucide-react";
 
 import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
@@ -132,6 +133,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [activeBenefit, setActiveBenefit] = useState(0);
+  const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
+
   return (
     <div className="creator-site bg-background text-foreground">
       <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
@@ -324,44 +328,74 @@ function Index() {
         </section>
 
         <section id="kolaborasi" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-title">
-          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+          <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
             <p className="text-xs font-semibold uppercase text-bronze">Kerja sama brand</p>
-            <div className="mt-4 grid gap-5 md:grid-cols-2 md:items-end">
-              <h2 id="collab-title" className="text-4xl leading-tight sm:text-5xl">
+            <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-end md:gap-5">
+              <h2 id="collab-title" className="text-3xl leading-tight sm:text-5xl">
                 Usaha kamu,
                 <br />
                 <span className="italic">cerita kita berikutnya.</span>
               </h2>
-              <p className="max-w-md text-sm leading-7 opacity-75 md:justify-self-end">
+              <p className="max-w-md text-sm leading-6 opacity-75 md:justify-self-end md:leading-7">
                 Yuk, bikin konten bareng. Saya datang, coba, lalu ceritakan bisnis kamu ke followers
                 dengan cara yang jujur dan menarik.
               </p>
             </div>
 
-            <ul className="mt-10 grid gap-6 border-y border-ink-foreground/20 py-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-10 lg:grid-cols-4">
               {COLLAB_FORMATS.map((item) => (
-                <li key={item.title}>
-                  <h3 className="text-2xl">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-6 opacity-70">{item.description}</p>
+                <li key={item.title} className="creator-collab-tile rounded-xl p-3.5 sm:p-5">
+                  <h3 className="text-lg leading-snug sm:text-2xl">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 opacity-70 sm:mt-2 sm:leading-6">
+                    {item.description}
+                  </p>
                 </li>
               ))}
             </ul>
 
-            <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 md:hidden">
+              <div role="tablist" aria-label="Keunggulan kerja sama" className="flex flex-wrap gap-2">
+                {COLLAB_BENEFITS.map((item, idx) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeBenefit === idx}
+                    onClick={() => setActiveBenefit(idx)}
+                    className="creator-collab-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
+                  >
+                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+              {selectedBenefit && (
+                <div
+                  key={selectedBenefit.title}
+                  role="tabpanel"
+                  className="creator-collab-panel mt-3 rounded-xl p-4"
+                >
+                  <p className="text-sm font-semibold text-bronze">{selectedBenefit.title}</p>
+                  <p className="mt-1.5 text-xs leading-6 opacity-85">{selectedBenefit.description}</p>
+                </div>
+              )}
+            </div>
+
+            <ul className="mt-8 hidden gap-4 md:grid md:grid-cols-3">
               {COLLAB_BENEFITS.map((item) => (
-                <li key={item.title} className="flex gap-3">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
+                <li key={item.title} className="creator-collab-tile flex gap-3 rounded-xl p-5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />
                   <div>
                     <p className="text-sm font-semibold">{item.title}</p>
-                    <p className="mt-2 text-xs leading-6 opacity-70">{item.description}</p>
+                    <p className="mt-1.5 text-xs leading-6 opacity-70">{item.description}</p>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-ink-foreground/20 pt-8 sm:flex-row sm:items-center">
-              <p className="font-display text-3xl italic">Mulai dari ngobrol dulu.</p>
-              <Button asChild variant="bronze" size="hero" className="px-6">
+            <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-ink-foreground/15 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:pt-8">
+              <p className="font-display text-2xl italic sm:text-3xl">Mulai dari ngobrol dulu.</p>
+              <Button asChild variant="bronze" size="hero" className="w-full px-6 sm:w-auto">
                 <a href={IG_DM_URL} target="_blank" rel="noreferrer">
                   <Send /> Kirim DM di Instagram <ArrowUpRight />
                 </a>

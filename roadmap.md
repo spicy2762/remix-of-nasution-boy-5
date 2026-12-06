@@ -11,3 +11,5 @@
 - [x] Remove excessive decorative numbers across the homepage
 - [x] Add "Jumlah orang bisa request" (request how many people come along) to the brand collaboration section
 - [x] Verify build, tests, visual screenshots, and commit updates
+- [x] Redesign brand collaboration section to be compact and dynamic on mobile
+- [ ] Wait for user's choice on collaboration form destination (Instagram DM copy+open vs WhatsApp pre-filled vs saved in site + WhatsApp/IG)
