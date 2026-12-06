@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Handshake, Megaphone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CAREER_START_YEAR, yearsOfExperience } from "@/lib/experience";
+import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 const EXPERTISE = [
   {
@@ -17,7 +17,7 @@ const EXPERTISE = [
   {
     icon: Handshake,
     title: "Kerja sama",
-    description: "Mendampingi usahamu dari ide awal sampai hasilnya terasa.",
+    description: "Bersama tim, mendampingi usahamu dari ide awal sampai hasilnya terasa.",
   },
 ];
 
@@ -38,8 +38,8 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
             bagi usaha.
           </p>
           <p className="mt-3 max-w-xl text-sm leading-7 opacity-85 sm:text-base">
-            Punya usaha yang ingin lebih dikenal? Mari bekerja sama. Saya siap membantu menjadikan usahamu tampil lebih
-            baik dan lebih dipercaya.
+            Punya usaha yang ingin lebih dikenal? Mari bekerja sama. Saya tidak bekerja sendiri: ada lebih dari{" "}
+            {TEAM_SIZE} anggota tim yang siap membantu usahamu tampil lebih baik dan lebih dipercaya.
           </p>
           <Button asChild variant="bronze" size="hero" className="mt-6">
             <a href={contactUrl} target="_blank" rel="noreferrer">
@@ -49,13 +49,22 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
         </div>
 
         <div className="creator-reveal rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
-          <p className="flex items-end gap-3">
-            <span className="font-display text-6xl leading-none text-bronze sm:text-7xl">{years}</span>
-            <span className="pb-1 text-sm leading-5">
-              <span className="block font-semibold">tahun pengalaman</span>
-              <span className="block opacity-70">{CAREER_START_YEAR} – sekarang</span>
-            </span>
-          </p>
+          <dl className="grid grid-cols-2 gap-4">
+            <div>
+              <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{years}</dd>
+              <dt className="mt-2 text-sm leading-5">
+                <span className="block font-semibold">tahun pengalaman</span>
+                <span className="block opacity-70">{CAREER_START_YEAR} – sekarang</span>
+              </dt>
+            </div>
+            <div className="border-l border-ink-foreground/15 pl-4">
+              <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{TEAM_SIZE}+</dd>
+              <dt className="mt-2 text-sm leading-5">
+                <span className="block font-semibold">anggota tim</span>
+                <span className="block opacity-70">siap bantu usahamu</span>
+              </dt>
+            </div>
+          </dl>
           <ul className="mt-6 divide-y divide-ink-foreground/15 border-t border-ink-foreground/15">
             {EXPERTISE.map((item, i) => (
               <li

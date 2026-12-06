@@ -5,3 +5,6 @@ export const CAREER_START_YEAR = 2017;
 export function yearsOfExperience(now: Date = new Date()): number {
   return Math.max(0, now.getFullYear() - CAREER_START_YEAR);
 }
+
+/** Team members available to help client businesses, as stated by the owner ("more than 150"). */
+export const TEAM_SIZE = 150;

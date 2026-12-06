@@ -56,3 +56,5 @@
 - [x] Cinematic noodle-spill video (from a real noodle photo) as the homepage hero banner
 - [x] Fit the hero banner to the video's 16:9 shape; remove the "Cerita dari Jawa Barat" line
 - [x] Recolor the site to an elegant black and brown palette (per uploaded reference)
+- [x] Mention the 150+ team members who can help businesses in the Tentang section
+- [ ] Homepage feels full: waiting for the owner to choose how to split it (question asked)

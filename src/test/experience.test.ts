@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAREER_START_YEAR, yearsOfExperience } from "@/lib/experience";
+import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 describe("years of experience", () => {
   it("starts counting from 2017", () => {
@@ -12,5 +12,9 @@ describe("years of experience", () => {
 
   it("grows by one each new year", () => {
     expect(yearsOfExperience(new Date("2027-06-01T12:00:00+07:00"))).toBe(10);
+  });
+
+  it("states a team of more than 150", () => {
+    expect(TEAM_SIZE).toBe(150);
   });
 });
