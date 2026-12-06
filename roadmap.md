@@ -12,4 +12,8 @@
 - [x] Add "Jumlah orang bisa request" (request how many people come along) to the brand collaboration section
 - [x] Verify build, tests, visual screenshots, and commit updates
 - [x] Redesign brand collaboration section to be compact and dynamic on mobile
-- [ ] Wait for user's choice on collaboration form destination (Instagram DM copy+open vs WhatsApp pre-filled vs saved in site + WhatsApp/IG)
+- [x] Build "ajukan kerja sama" form: copy the filled text to the clipboard and open Instagram DM @nasutionboy
+- [x] Add Kuliner & Kafe example review reel (https://www.instagram.com/reel/DJd0Yucyv4g/) to the review section
+- [x] Add Hotel & Penginapan example review reel (https://www.instagram.com/reel/DJBUZp4y4qY/) to the review section
+- [x] Add Tempat Wisata example review reel (https://www.instagram.com/reel/DHspO7gSEUx/) to the review section
+- [x] Fix duplicated play button on reel covers (Instagram og:image already has one baked in)

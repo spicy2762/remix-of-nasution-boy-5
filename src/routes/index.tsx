@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, MapPin, Play, Send } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MapPin, Play } from "lucide-react";
 
 import heroIllustration from "@/assets/illustration-creator.webp.asset.json";
 import kulinerIllustration from "@/assets/illustration-kuliner.webp.asset.json";
@@ -9,6 +9,10 @@ import umkmIllustration from "@/assets/illustration-umkm.webp.asset.json";
 import wisataIllustration from "@/assets/illustration-wisata.webp.asset.json";
 import logoNb from "@/assets/logo-nb.webp.asset.json";
 import reelCallumCover from "@/assets/reel-callum-cover.webp.asset.json";
+import reelHotelCover from "@/assets/reel-hotel-nimo.webp.asset.json";
+import reelKulinerCover from "@/assets/reel-kuliner-sasakala.webp.asset.json";
+import reelWisataCover from "@/assets/reel-wisata-nimo-highland.webp.asset.json";
+import { CollabRequestForm } from "@/components/collab-request-form";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 
@@ -16,6 +20,29 @@ const IG_DM_URL = "https://ig.me/m/nasutionboy";
 const IG_PROFILE_URL = "https://www.instagram.com/nasutionboy";
 const TIKTOK_URL = "https://www.tiktok.com/@nasution.boy";
 const CALLUM_REEL_URL = "https://www.instagram.com/reel/DgU1MpTvmaH/";
+const REVIEW_REELS = [
+  {
+    title: "Resto Sunda Sasakala",
+    category: "Kuliner & Kafe",
+    description: "Menu jadul, patin bambu bumbu lekoh, dan view adem di Kabupaten Garut.",
+    url: "https://www.instagram.com/reel/DJd0Yucyv4g/",
+    cover: reelKulinerCover.url,
+  },
+  {
+    title: "Nimo Resort, Pangalengan",
+    category: "Hotel & Penginapan",
+    description: "Sehari staycation di Pangalengan: Nimo Tea, Nimo Highland, dan Nimo Eye.",
+    url: "https://www.instagram.com/reel/DJBUZp4y4qY/",
+    cover: reelHotelCover.url,
+  },
+  {
+    title: "Bianglala Nimo Highland",
+    category: "Tempat Wisata",
+    description: "Bianglala terbesar di Indonesia, ada di Pangalengan.",
+    url: "https://www.instagram.com/reel/DHspO7gSEUx/",
+    cover: reelWisataCover.url,
+  },
+];
 
 const REVIEW_CATEGORIES = [
   {
@@ -257,6 +284,36 @@ function Index() {
               </article>
             ))}
           </div>
+
+          <div className="mt-12 border-t border-border pt-10">
+            <p className="text-xs font-semibold uppercase text-primary">Review terbaru</p>
+            <h3 className="mt-2 text-3xl leading-tight sm:text-4xl">
+              Lihat langsung
+              <br />
+              <span className="italic text-primary">reviewnya.</span>
+            </h3>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:max-w-5xl">
+              {REVIEW_REELS.map((reel) => (
+                <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="group block">
+                  <div className="relative overflow-hidden rounded-sm bg-ink">
+                    <img
+                      src={reel.cover}
+                      alt={`Sampul review ${reel.title}`}
+                      loading="lazy"
+                      className="aspect-[9/12] w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-105"
+                    />
+                    <div className="creator-reel-overlay absolute inset-0" />
+                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-sm font-semibold text-ink-foreground">
+                      {reel.title} <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <p className="mt-3 text-xs font-semibold uppercase text-primary">{reel.category}</p>
+                  <p className="mt-1 text-xs leading-6 text-muted-foreground">{reel.description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="border-y border-border bg-secondary/40" aria-labelledby="work-title">
@@ -393,13 +450,15 @@ function Index() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-ink-foreground/15 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:pt-8">
-              <p className="font-display text-2xl italic sm:text-3xl">Mulai dari ngobrol dulu.</p>
-              <Button asChild variant="bronze" size="hero" className="w-full px-6 sm:w-auto">
-                <a href={IG_DM_URL} target="_blank" rel="noreferrer">
-                  <Send /> Kirim DM di Instagram <ArrowUpRight />
-                </a>
-              </Button>
+            <div className="mt-8 grid gap-6 border-t border-ink-foreground/15 pt-6 sm:mt-10 sm:pt-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+              <div>
+                <p className="font-display text-2xl italic sm:text-3xl">Mulai dari ngobrol dulu.</p>
+                <p className="mt-3 max-w-sm text-sm leading-6 opacity-70">
+                  Isi formulirnya, teksnya otomatis tersalin, lalu DM Instagram @nasutionboy
+                  terbuka. Tinggal tempel dan kirim.
+                </p>
+              </div>
+              <CollabRequestForm formats={COLLAB_FORMATS.map((item) => item.title)} />
             </div>
           </div>
         </section>

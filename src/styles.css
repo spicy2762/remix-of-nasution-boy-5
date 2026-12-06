@@ -314,6 +314,67 @@
   }
 }
 
+.creator-collab-form {
+  color-scheme: dark;
+}
+
+.creator-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: color-mix(in oklab, var(--ink-foreground) 75%, transparent);
+}
+
+.creator-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 18%, transparent);
+  background-color: color-mix(in oklab, var(--ink-foreground) 5%, transparent);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-foreground);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.creator-field::placeholder {
+  color: color-mix(in oklab, var(--ink-foreground) 42%, transparent);
+}
+
+.creator-field:focus {
+  outline: none;
+  border-color: var(--bronze);
+  background-color: color-mix(in oklab, var(--ink-foreground) 8%, transparent);
+}
+
+.creator-field[aria-invalid="true"] {
+  border-color: color-mix(in oklab, var(--bronze) 75%, transparent);
+}
+
+.creator-segment {
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 18%, transparent);
+  background-color: color-mix(in oklab, var(--ink-foreground) 4%, transparent);
+  color: color-mix(in oklab, var(--ink-foreground) 78%, transparent);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.creator-segment[aria-pressed="true"] {
+  border-color: var(--bronze);
+  background-color: var(--bronze);
+  color: var(--bronze-foreground);
+}
+
+.creator-collab-output {
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 14%, transparent);
+  background-color: color-mix(in oklab, var(--ink-foreground) 5%, transparent);
+  color: color-mix(in oklab, var(--ink-foreground) 88%, transparent);
+}
+
 @media (width <= 767px) {
   .creator-hero-image {
     object-position: right center;
