@@ -155,6 +155,21 @@ function Index() {
   const [activeRegion, setActiveRegion] = useState("Semua");
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [visibleCount, setVisibleCount] = useState(12);
+  const reelListRef = useRef<HTMLDivElement>(null);
+  const nextReelIndexRef = useRef<number | null>(null);
+  useEffect(() => {
+    const index = nextReelIndexRef.current;
+    if (index === null) return;
+    const nextReel = reelListRef.current?.children.item(index);
+    if (nextReel instanceof HTMLElement) {
+      nextReel.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "nearest",
+        inline: "start",
+      });
+    }
+    nextReelIndexRef.current = null;
+  }, [visibleCount]);
   const visibleReels = REVIEW_REELS.filter(
     (reel) =>
       (activeRegion === "Semua" || reel.wilayah === activeRegion) &&
@@ -269,12 +284,12 @@ function Index() {
                 style={{ "--creator-delay": `${i * 90}ms` } as CSSProperties}
                 className="creator-reveal min-w-0 border-b border-border pb-4"
               >
-                <div className="flex aspect-[8/5] w-full items-center justify-center overflow-hidden rounded-md bg-secondary/60">
+                <div className="aspect-square w-full max-w-40 overflow-hidden rounded-xl">
                   <img
                     src={item.image}
                     alt={`Ilustrasi ${item.title}`}
                     loading="lazy"
-                    className="h-full w-full object-contain p-2"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <h3 className="mt-3 font-sans text-sm font-semibold leading-5 sm:text-base">{item.title}</h3>
@@ -325,10 +340,20 @@ function Index() {
               </div>
             </div>
 
-            <div key={`${activeCategory}-${activeRegion}`} className="creator-slider creator-filter-group mt-6 lg:grid lg:grid-cols-4 lg:gap-5">
+            {visibleCount < visibleReels.length && (
+              <div className="mt-4 flex justify-end">
+                <Button type="button" variant="outline" onClick={() => {
+                  nextReelIndexRef.current = displayedReels.length;
+                  setVisibleCount((count) => count + 12);
+                }}>
+                  Lihat review lainnya <ArrowDown aria-hidden="true" />
+                </Button>
+              </div>
+            )}
+            <div ref={reelListRef} key={`${activeCategory}-${activeRegion}`} className="creator-slider creator-filter-group mt-4 lg:grid lg:grid-cols-4 lg:gap-5">
               {displayedReels.map((reel) => (
                 <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide creator-reel-card group block min-w-0 basis-[62%] sm:basis-[32%] lg:basis-auto">
-                  <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-sm bg-ink">
+                  <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                     <img
                       src={reel.cover}
                       alt={`Sampul review ${reel.title}`}
@@ -336,24 +361,17 @@ function Index() {
                       className="h-full w-full object-contain object-center"
                     />
                   </div>
-                  <h4 className="mt-3 flex items-start justify-between gap-2 text-sm font-semibold leading-5 text-foreground">
-                    {reel.title} <ArrowUpRight className="creator-reel-arrow h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <h4 className="mt-3 flex min-h-10 items-start justify-between gap-2 text-sm font-semibold leading-5 text-foreground">
+                    <span className="line-clamp-2">{reel.title}</span> <ArrowUpRight className="creator-reel-arrow h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                   </h4>
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold uppercase text-primary">
                     <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {reel.wilayah} · {reel.category}
                   </p>
-                  <p className="mt-1 text-xs leading-6 text-muted-foreground">{reel.description}</p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{reel.description}</p>
                 </a>
               ))}
             </div>
-            {visibleCount < visibleReels.length && (
-              <div className="mt-7 flex justify-center">
-                <Button type="button" variant="outline" onClick={() => setVisibleCount((count) => count + 12)}>
-                  Lihat review lainnya <ArrowDown aria-hidden="true" />
-                </Button>
-              </div>
-            )}
             {visibleReels.length === 0 && (
               <p className="mt-6 py-6 text-sm text-muted-foreground">
                 Belum ada review untuk filter ini, coba pilih yang lain.
