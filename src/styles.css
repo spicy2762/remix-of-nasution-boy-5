@@ -293,6 +293,22 @@
   color: var(--bronze-foreground);
 }
 
+.creator-region-pill {
+  border: 1px solid var(--border);
+  background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+  color: var(--muted-foreground);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.creator-region-pill[aria-pressed="true"] {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
 .creator-collab-panel {
   background: linear-gradient(
     135deg,

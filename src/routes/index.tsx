@@ -22,6 +22,7 @@ const REVIEW_REELS = [
   {
     title: "Resto Sunda Sasakala",
     category: "Kuliner & Kafe",
+    wilayah: "Garut",
     description: "Menu jadul, patin bambu bumbu lekoh, dan view adem di Kabupaten Garut.",
     url: "https://www.instagram.com/reel/DJd0Yucyv4g/",
     cover: reelKulinerCover.url,
@@ -29,6 +30,7 @@ const REVIEW_REELS = [
   {
     title: "Nimo Resort, Pangalengan",
     category: "Hotel & Penginapan",
+    wilayah: "Bandung",
     description: "Sehari staycation di Pangalengan: Nimo Tea, Nimo Highland, dan Nimo Eye.",
     url: "https://www.instagram.com/reel/DJBUZp4y4qY/",
     cover: reelHotelCover.url,
@@ -36,11 +38,14 @@ const REVIEW_REELS = [
   {
     title: "Bianglala Nimo Highland",
     category: "Tempat Wisata",
+    wilayah: "Bandung",
     description: "Bianglala terbesar di Indonesia, ada di Pangalengan.",
     url: "https://www.instagram.com/reel/DHspO7gSEUx/",
     cover: reelWisataCover.url,
   },
 ];
+
+const REVIEW_REGIONS = ["Semua", ...Array.from(new Set(REVIEW_REELS.map((reel) => reel.wilayah)))];
 
 const REVIEW_CATEGORIES = [
   {
@@ -160,6 +165,11 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [activeBenefit, setActiveBenefit] = useState(0);
   const selectedBenefit = COLLAB_BENEFITS[activeBenefit] ?? COLLAB_BENEFITS[0];
+  const [activeRegion, setActiveRegion] = useState("Semua");
+  const visibleReels =
+    activeRegion === "Semua"
+      ? REVIEW_REELS
+      : REVIEW_REELS.filter((reel) => reel.wilayah === activeRegion);
 
   return (
     <div className="creator-site bg-background text-foreground">
@@ -292,8 +302,22 @@ function Index() {
               <span className="italic text-primary">reviewnya.</span>
             </h3>
 
+            <div role="group" aria-label="Saring review berdasarkan wilayah" className="mt-5 flex flex-wrap gap-2">
+              {REVIEW_REGIONS.map((region) => (
+                <button
+                  key={region}
+                  type="button"
+                  aria-pressed={activeRegion === region}
+                  onClick={() => setActiveRegion(region)}
+                  className="creator-region-pill inline-flex cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
+                >
+                  {region}
+                </button>
+              ))}
+            </div>
+
             <div className="creator-slider mt-6 lg:grid lg:max-w-5xl lg:grid-cols-3 lg:gap-5">
-              {REVIEW_REELS.map((reel) => (
+              {visibleReels.map((reel) => (
                 <a key={reel.url} href={reel.url} target="_blank" rel="noreferrer" className="creator-slide group block basis-[72%] sm:basis-[44%] lg:basis-auto">
                   <div className="relative overflow-hidden rounded-sm bg-ink">
                     <img
@@ -307,7 +331,10 @@ function Index() {
                       {reel.title} <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                     </span>
                   </div>
-                  <p className="mt-3 text-xs font-semibold uppercase text-primary">{reel.category}</p>
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase text-primary">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {reel.wilayah} · {reel.category}
+                  </p>
                   <p className="mt-1 text-xs leading-6 text-muted-foreground">{reel.description}</p>
                 </a>
               ))}
