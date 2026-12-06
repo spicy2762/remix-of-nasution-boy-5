@@ -23,27 +23,23 @@ const REVIEW_REEL_CATEGORIES = ["Semua", ...Array.from(new Set(REVIEW_REELS.map(
 const REVIEW_CATEGORIES = [
   {
     title: "Kuliner & Kafe",
-    description: "Makanan khas Sunda, jajanan kaki lima, sampai kafe yang lagi viral.",
+    description: "Rasa lokal & tempat ngopi.",
     image: kulinerIllustration.url,
-    shape: "creator-shape-1",
   },
   {
     title: "Tempat Wisata",
-    description: "Curug, kebun teh, pantai selatan, dan spot liburan akhir pekan.",
+    description: "Alam & destinasi liburan.",
     image: wisataIllustration.url,
-    shape: "creator-shape-2",
   },
   {
     title: "Hotel & Penginapan",
-    description: "Hotel, villa, dan glamping: kamar, fasilitas, dan harga jujur.",
+    description: "Hotel, villa & glamping.",
     image: penginapanIllustration.url,
-    shape: "creator-shape-3",
   },
   {
     title: "Produk & UMKM",
-    description: "Produk lokal dan usaha kecil Jawa Barat yang layak dikenal lebih luas.",
+    description: "Produk lokal & usaha pilihan.",
     image: umkmIllustration.url,
-    shape: "creator-shape-4",
   },
 ];
 
@@ -255,41 +251,34 @@ function Index() {
 
       <main ref={mainRef}>
         <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-12 lg:px-8 lg:py-16" aria-labelledby="review-title">
-          <div className="grid gap-4 md:grid-cols-2 md:items-end">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase text-primary">Yang saya review</p>
-              <h2 id="review-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
-                Dicoba langsung.
-                <br />
-                <span className="italic text-primary">Diceritakan jujur.</span>
+              <h2 id="review-title" className="creator-section-heading text-2xl leading-tight sm:text-3xl">
+                Yang saya <span className="italic text-primary">review.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-muted-foreground md:justify-self-end">
-              Jalan, cobain, terus ceritain apa adanya. Dari warung pinggir jalan sampai villa di
-              pegunungan, semua saya review biar kamu nggak salah pilih.
+            <p className="max-w-sm text-sm leading-6 text-muted-foreground">
+              Pilihan tempat dan produk di Jawa Barat, dicoba langsung dan diceritakan apa adanya.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-4 lg:gap-6">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4 lg:gap-6">
             {REVIEW_CATEGORIES.map((item, i) => (
               <article
                 key={item.title}
-                style={{ animationDelay: `${i * -2.5}s`, "--creator-delay": `${i * 90}ms` } as CSSProperties}
-                className="creator-reveal group min-w-0"
+                style={{ "--creator-delay": `${i * 90}ms` } as CSSProperties}
+                className="creator-reveal min-w-0 border-b border-border pb-4"
               >
-                <div className="creator-artwork creator-float relative aspect-square w-28 max-w-full sm:w-36 lg:w-40">
-                  <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
-                    <img
-                      src={item.image}
-                      alt={`Ilustrasi ${item.title}`}
-                      loading="lazy"
-                      className="creator-kenburns h-full w-full object-cover"
-                    />
-                    <span className="creator-shine pointer-events-none absolute inset-0" aria-hidden="true" />
-                  </div>
+                <div className="flex aspect-[8/5] w-full items-center justify-center overflow-hidden rounded-md bg-secondary/60">
+                  <img
+                    src={item.image}
+                    alt={`Ilustrasi ${item.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-contain p-2"
+                  />
                 </div>
-                <h3 className="mt-3 font-sans text-base font-semibold leading-6">{item.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                <h3 className="mt-3 font-sans text-sm font-semibold leading-5 sm:text-base">{item.title}</h3>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">{item.description}</p>
               </article>
             ))}
           </div>
