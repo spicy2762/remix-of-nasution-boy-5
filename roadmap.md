@@ -1,5 +1,7 @@
 # Migration Roadmap — Nasution Boy
 
+- [x] Add polished, lightweight homepage motion: staged hero entrance, staggered scroll reveals, card interactions, and reduced-motion support
+
 - [x] Refine the recommendation section with professional copy and no AI/example wording
 - [x] Tighten spacing between homepage sections across screens
 - [x] Refine the coverage area section into a compact, polished layout
