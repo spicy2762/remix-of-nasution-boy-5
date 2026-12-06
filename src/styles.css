@@ -451,3 +451,15 @@
 @media (min-width: 64rem) {
   .creator-slider { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
 }
+
+/* "Yang saya review" living artwork: slow pan/zoom, float and light sweep */
+.creator-artwork-frame { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .creator-kenburns { animation: kenburns 14s ease-in-out infinite alternate; animation-delay: inherit; }
+  .creator-float { animation: floaty 6s ease-in-out infinite; animation-delay: inherit; }
+  .creator-shine { background: linear-gradient(115deg, transparent 35%, color-mix(in oklab, var(--background) 55%, transparent) 50%, transparent 65%); background-size: 250% 100%; animation: shine 5s ease-in-out infinite; animation-delay: inherit; mix-blend-mode: soft-light; }
+  .group:hover .creator-kenburns { animation-duration: 5s; }
+}
+@keyframes kenburns { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.14) translate(-3%,-2%); } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1deg); } }
+@keyframes shine { 0% { background-position: 150% 0; } 60%,100% { background-position: -100% 0; } }

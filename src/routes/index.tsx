@@ -267,16 +267,17 @@ function Index() {
           </div>
 
           <div className="creator-slider mt-9 lg:grid lg:grid-cols-4 lg:gap-6">
-            {REVIEW_CATEGORIES.map((item) => (
-              <article key={item.title} className="creator-slide group min-w-0 basis-[68%] sm:basis-[42%] lg:basis-auto">
-                <div className="creator-artwork relative aspect-square">
+            {REVIEW_CATEGORIES.map((item, i) => (
+              <article key={item.title} style={{ animationDelay: `${i * -2.5}s` }} className="creator-slide group min-w-0 basis-[68%] sm:basis-[42%] lg:basis-auto">
+                <div className="creator-artwork creator-float relative aspect-square">
                   <div className={`creator-artwork-frame ${item.shape} h-full w-full overflow-hidden bg-muted`}>
                     <img
                       src={item.image}
                       alt={`Ilustrasi ${item.title}`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+                      className="creator-kenburns h-full w-full object-cover"
                     />
+                    <span className="creator-shine pointer-events-none absolute inset-0" aria-hidden="true" />
                   </div>
                 </div>
                 <h3 className="mt-4 text-2xl leading-tight">{item.title}</h3>
